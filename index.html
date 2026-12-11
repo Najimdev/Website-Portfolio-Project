@@ -1,0 +1,1674 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Najimdeen Yoonus Portfolio</title><meta name="description" content="Najimdeen Yoonus: procurement unit head in Nigeria, applying for Expansion Associate at Glovo Nigeria. An interactive tour of how I would open a new city, with a sample KPI scorecard and SQL."><meta property="og:title" content="Najimdeen Yoonus | Expansion Associate portfolio"><meta property="og:type" content="website"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Concept: a boardroom on top of a tower, a quiet city below. One scroll takes a city from rider 1 to a city that runs itself. */
+:root{
+  --bg:#CFE3EE; --ink:#10222B; --ink2:#3C5360; --card:rgba(255,255,255,.58); --line:rgba(16,34,43,.16);
+  --accent:#FF9F1C; --on-accent:#10222B; --accent-ink:#8F5300; --teal:#0B7A70; --chip:#E8F1F5;
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1624; --ink:#EAF1F4; --ink2:#AABDC7; --card:rgba(12,22,36,.55); --line:rgba(234,241,244,.18);
+    --accent:#FFB43A; --on-accent:#0C1624; --accent-ink:#FFB43A; --teal:#3DD9C5; --chip:#16273A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1624; --ink:#EAF1F4; --ink2:#AABDC7; --card:rgba(12,22,36,.55); --line:rgba(234,241,244,.18);
+  --accent:#FFB43A; --on-accent:#0C1624; --accent-ink:#FFB43A; --teal:#3DD9C5; --chip:#16273A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.no-gl #scene{display:none}
+main{position:relative;z-index:1}
+.ch{min-height:100svh;display:flex;align-items:center;padding-block:clamp(72px,12vh,120px)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;display:flex}
+.ch.right .wrap{justify-content:flex-end}
+.card{width:100%;max-width:370px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.wide{max-width:400px}
+.card.hero{max-width:400px}
+.js .card{opacity:0;transform:translateY(64px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .card.in{opacity:1;transform:none}
+.js .card>*{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .card.in>*{opacity:1;transform:none}
+.card{position:relative;overflow:hidden}
+.js .card.in.gone{opacity:0;transform:translateY(-56px);pointer-events:none;transition:opacity .9s ease,transform 1s ease}
+.js .card.in.gone>*{opacity:0;transition:opacity .5s ease}
+.timer{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(1);opacity:.8}
+.timer.run{animation:tmr var(--dur,12s) linear forwards}
+@keyframes tmr{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.cue{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px 6px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .6s;pointer-events:none}
+.cue.on{opacity:1}
+.cue i{width:2px;height:22px;background:var(--accent);border-radius:2px;animation:drop 1.4s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(.1);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(.1);transform-origin:bottom}}
+.js .card.in>*:nth-child(2){transition-delay:.12s}.js .card.in>*:nth-child(3){transition-delay:.22s}.js .card.in>*:nth-child(4){transition-delay:.32s}.js .card.in>*:nth-child(5){transition-delay:.42s}.js .card.in>*:nth-child(n+6){transition-delay:.52s}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+h1,h2{font-family:var(--display);margin:0;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.6vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);font-weight:800}
+p{margin:0}
+.lead{font-size:clamp(1.02rem,1.9vw,1.15rem);color:var(--ink2)}
+.muted{color:var(--ink2)}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.list li{display:flex;gap:12px;align-items:baseline}
+ul.list b{flex:0 0 78px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 26px}
+.stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink2)}
+.badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-ink);border:1px dashed var(--accent-ink);border-radius:6px;padding:2px 8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px var(--body);
+  text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-family:var(--display);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.legend li{display:flex;gap:10px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;flex:0 0 14px}
+.links{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.links a{color:var(--ink)}
+.foot{font-size:13px;color:var(--ink2)}
+.tag{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(16px,env(safe-area-inset-left,0px));z-index:5;
+  font:800 15px var(--display);letter-spacing:.04em;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+
+.hud{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:5;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hud b{font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+.rail{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:6px}
+.dot{width:24px;height:24px;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
+.dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink2);opacity:.55;transition:all .2s}
+.dot[aria-current="true"]::after{inset:5px;background:var(--accent);opacity:1}
+@media (max-width:900px){.rail{display:none}}
+@media (max-width:720px){
+  body{font-size:15px}
+  .card{padding:16px;gap:10px;border-radius:18px}
+  h1{font-size:2rem}h2{font-size:1.55rem}
+  .stat b{font-size:1.4rem}
+  .hud{top:calc(env(safe-area-inset-top,0px) + 54px);bottom:auto;padding:6px 12px;font-size:12px;gap:2px 12px}.hud b{font-size:15px}
+  .ch{align-items:flex-end;padding-block:96px 28px}
+  .wrap,.ch.right .wrap{justify-content:center}
+  .card{max-width:none}
+  .hud{right:max(16px,env(safe-area-inset-right,0px))}
+}
+.proof{position:relative;z-index:1;display:flex;justify-content:center;padding-block:clamp(48px,9vh,100px) 140px}
+.card.proofcard{max-width:1000px;gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.tile .v{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px;font-weight:600;color:var(--teal)}
+.tile svg{width:100%;height:44px;display:block;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+pre.sql{margin:0;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.lever{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.lever b{font-family:var(--display)}
+.lever table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.lever td{padding:3px 0;border-bottom:1px solid var(--line)}.lever td:last-child{text-align:right;font-weight:600}
+@media (prefers-reduced-motion: reduce){.cue i,.timer.run{animation:none}.dot::after{transition:none}.js .card,.js .card>*{opacity:1;transform:none;transition:none}}
+/* ===== v2 additions ===== */
+.samples{position:relative;z-index:1;display:flex;justify-content:center;padding-block:0 160px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.tabs button:focus-visible,.seg button:focus-visible,.sbtn:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.panel[hidden]{display:none!important}
+.sbtn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.sbtn.pri{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:flex-start}
+.seg button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.box{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.sw{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+table.t th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+table.t td s{color:var(--ink2);opacity:.8}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.chip.ok{background:rgba(11,122,112,.16);color:var(--teal)}
+.chip.fixed{background:rgba(255,159,28,.22);color:var(--accent-ink)}
+.chip.flagged{background:rgba(200,60,60,.16);color:#B02A2A}
+.chip.removed{background:rgba(16,34,43,.14);color:var(--ink2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.flagged{color:#FF8A8A}}
+:root[data-theme="dark"] .chip.flagged{color:#FF8A8A}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sum div{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sum b{display:block;font:800 1.4rem var(--display)}.sum span{font-size:12px;color:var(--ink2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sl{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:14px}
+.sl input{width:100%;accent-color:var(--accent)}
+@media (max-width:560px){.sl{grid-template-columns:110px 1fr 30px}}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.mail{font-size:15px;display:flex;flex-direction:column;gap:8px}
+.mail h4{margin:6px 0 0;font:800 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.mail ul{margin:0;padding-left:20px}
+.deck{display:flex;flex-direction:column;gap:10px}
+.slide{aspect-ratio:16/9;min-height:230px;background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.slide h3{margin:0;font:800 clamp(1.3rem,3vw,2rem) var(--display);letter-spacing:-.01em;line-height:1.1}
+.slide ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:clamp(14px,1.8vw,18px)}
+.slide .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.cols3{grid-template-columns:1fr}}
+.cols3 .box h4{margin:0 0 6px;font:800 1.1rem var(--display)}
+.cols3 .box p{font-size:14px;color:var(--ink2)}
+/* guide courier + progress */
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:9;pointer-events:none}
+#guide{position:fixed;left:0;top:0;width:88px;height:60px;z-index:6;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .4s;will-change:transform}
+#guide svg{width:100%;height:100%;overflow:visible;transition:transform .3s}
+#guide.hop svg{animation:hop .7s ease}
+#guide.left svg{transform:scaleX(-1)}
+@keyframes hop{0%{translate:0 0}35%{translate:0 -30px}100%{translate:0 0}}
+#guide .spin{transform-box:fill-box;transform-origin:center}
+#guide.hop .spin{animation:spin .5s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+/* tour */
+#tourBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));z-index:8;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--accent);color:var(--on-accent);font:700 14px var(--body);cursor:pointer}
+body.touring #tourBtn{display:none}
+#tbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);width:min(720px,calc(100% - 32px));z-index:9;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:none;flex-direction:column;gap:8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.touring #tbar{display:flex}
+body.touring .cue{display:none}
+#tcap{font-size:16px;line-height:1.4;min-height:2.8em}
+#tctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tctl button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 14px var(--body);cursor:pointer}
+#tctl .sp{flex:1;font-size:12px;color:var(--ink2)}
+@media (max-width:720px){#tbar{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 54px)}body.touring .hud{top:calc(env(safe-area-inset-top,0px) + 190px)}#guide{width:72px;height:49px}}
+@media (prefers-reduced-motion:reduce){#guide,#guide svg{transition:none;animation:none!important}#guide.hop svg,#guide.hop .spin{animation:none}}
+/* ===== v3: work room, dashboard, SQL, value, deck, refs ===== */
+:root{--pb-bg:#F3F2F1;--pb-card:#FFFFFF;--pb-ink:#252423;--pb-mut:#605E5C;--pb-line:#E1DFDD;--pb-bar:#252423;--pb-y:#F2C811}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pb-bg:#1B1A19;--pb-card:#292827;--pb-ink:#F3F2F1;--pb-mut:#B3B0AD;--pb-line:#3B3A39;--pb-bar:#0F0F0F}}
+:root[data-theme="dark"]{--pb-bg:#1B1A19;--pb-card:#292827;--pb-ink:#F3F2F1;--pb-mut:#B3B0AD;--pb-line:#3B3A39;--pb-bar:#0F0F0F}
+.room{position:relative;z-index:1;display:flex;justify-content:center;padding-block:clamp(48px,9vh,100px) 60px}
+.card.roomcard{max-width:1240px;background:color-mix(in srgb,var(--bg) 92%,transparent);gap:16px}
+.roomcard .tabs button{font-size:14px}
+sup.rf{font-size:.7em;line-height:0;margin-left:1px}
+sup.rf a{color:var(--accent-ink);text-decoration:none;font-weight:700;padding:0 1px}
+sup.rf a:hover,sup.rf a:focus-visible{text-decoration:underline}
+.refs{position:relative;z-index:1;display:flex;justify-content:center;padding-block:0 120px}
+.card.refcard{max-width:1000px;gap:10px;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.refcard ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.refcard li{padding:2px 6px;border-radius:6px}
+.refcard li:target{background:rgba(255,159,28,.25)}
+.refcard a{color:var(--ink);word-break:break-word}
+.refcard .m{color:var(--ink2)}
+/* Power BI style */
+.pbi{background:var(--pb-bg);color:var(--pb-ink);border:1px solid var(--pb-line);border-radius:12px;overflow:hidden;font-size:13px}
+.pbi-top{background:var(--pb-bar);color:#fff;display:flex;gap:12px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+.pbi-top b{font-weight:700;font-size:14px}.pbi-top i{width:10px;height:18px;background:var(--pb-y);border-radius:2px;display:inline-block}
+.pbi-top .tag2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #F2C811;color:#F2C811;border-radius:5px;padding:2px 8px}
+.pbi-top .sbtn{min-height:34px;margin-left:auto;font-size:13px;background:#3B3A39;color:#fff;border-color:#605E5C;padding:0 12px}
+.pbi-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0}
+@media (max-width:900px){.pbi-body{grid-template-columns:1fr}}
+.pbi-side{background:var(--pb-card);border-right:1px solid var(--pb-line);padding:12px;display:flex;flex-direction:column;gap:10px}
+@media (max-width:900px){.pbi-side{border-right:0;border-bottom:1px solid var(--pb-line)}}
+.pbi-side h5{margin:4px 0 0;font:700 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--pb-mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{min-height:34px;padding:0 12px;border-radius:6px;border:1px solid var(--pb-line);background:var(--pb-bg);color:var(--pb-ink);font:600 13px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pchip i{width:10px;height:10px;border-radius:50%}
+.pchip[aria-pressed="true"]{background:var(--pb-ink);color:var(--pb-card);border-color:var(--pb-ink)}
+.pbi select{min-height:36px;border:1px solid var(--pb-line);border-radius:6px;background:var(--pb-bg);color:var(--pb-ink);font:600 13px var(--body);padding:0 8px;width:100%}
+.pbi label.ck{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+.pbi-main{padding:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:1100px){.kcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.kcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kc{background:var(--pb-card);border:1px solid var(--pb-line);border-radius:8px;padding:10px;text-align:left;cursor:pointer;color:var(--pb-ink);font:inherit;display:flex;flex-direction:column;gap:2px;min-width:0;border-top:3px solid transparent}
+.kc[aria-pressed="true"]{border-top-color:var(--pb-y);box-shadow:0 0 0 1px var(--pb-y) inset}
+.kc .l{font-size:11px;letter-spacing:.05em;color:var(--pb-mut);text-transform:uppercase;font-weight:600}
+.kc .v{font:800 1.45rem var(--display);line-height:1.1;font-variant-numeric:tabular-nums}
+.kc .d{font-size:12px;font-weight:700}.kc .d.g{color:#0E7C5A}.kc .d.b{color:#C0392B}.kc .d.n{color:var(--pb-mut)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kc .d.g{color:#4ADE9B}:root:not([data-theme="light"]) .kc .d.b{color:#FF8A80}}
+:root[data-theme="dark"] .kc .d.g{color:#4ADE9B}:root[data-theme="dark"] .kc .d.b{color:#FF8A80}
+.kc svg{width:100%;height:26px;margin-top:2px}
+.vg2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.vg3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.3fr);gap:12px}
+@media (max-width:1000px){.vg2,.vg3{grid-template-columns:1fr}}
+.vis{background:var(--pb-card);border:1px solid var(--pb-line);border-radius:8px;padding:10px;min-width:0}
+.vis h4{margin:0 0 6px;font:700 13px var(--body)}
+.vis svg{width:100%;height:auto;display:block;overflow:visible}
+.vis text{fill:var(--pb-mut);font:11px var(--body)}
+.vis .ax{stroke:var(--pb-line)}
+.vis .bar{cursor:pointer}.vis .bar:hover{opacity:.8}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+table.mx th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--pb-mut);text-align:right;padding:4px 6px;border-bottom:1px solid var(--pb-line)}
+table.mx th:first-child,table.mx td:first-child{text-align:left}
+table.mx td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--pb-line)}
+table.mx tr.tot td{font-weight:800;border-top:2px solid var(--pb-line)}
+.cf-g{background:rgba(14,124,90,.18)}.cf-b{background:rgba(192,57,43,.18)}.cf-n{background:rgba(242,200,17,.2)}
+#tip{position:fixed;z-index:30;background:#252423;color:#fff;border-radius:6px;padding:6px 9px;font-size:12px;pointer-events:none;opacity:0;transition:opacity .1s;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pbi-note{font-size:12px;color:var(--pb-mut)}
+/* SQL lab */
+.sqlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}@media (max-width:900px){.sqlg{grid-template-columns:1fr}}
+pre.sqlx{margin:0;background:#1E1E1E;color:#D4D4D4;border-radius:12px;padding:14px;overflow:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line)}
+pre.sqlx .tk{cursor:pointer;border-radius:4px;padding:0 2px;color:#9CDCFE;border-bottom:1px dotted #9CDCFE}
+pre.sqlx .tk.kw{color:#C586C0;border-color:#C586C0}pre.sqlx .tk.fn{color:#DCDCAA;border-color:#DCDCAA}
+pre.sqlx .tk[aria-pressed="true"]{background:#094771;color:#fff}
+pre.sqlx .cm{color:#6A9955}
+.fnbox{display:flex;flex-direction:column;gap:8px}.fnbox h4{margin:0;font:800 1.15rem var(--display)}
+.fnbox dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:14px}.fnbox dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;padding-top:2px}.fnbox dd{margin:0}
+.fnbox code,.callc{font:12.5px ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.callrow{display:flex;flex-wrap:wrap;gap:6px}
+/* value */
+.valg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:14px}@media (max-width:900px){.valg{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:1fr 92px;gap:2px 10px;align-items:center;font-size:13px}
+.ctl label{grid-column:1/-1;font-weight:600}.ctl input[type=range]{width:100%;accent-color:var(--accent)}.ctl output{text-align:right;font:700 13px var(--body);font-variant-numeric:tabular-nums}
+.ctlgrp{display:flex;flex-direction:column;gap:9px}.ctlgrp h4{margin:0 0 2px;font:800 .95rem var(--display)}
+.vtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media (max-width:640px){.vtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vt{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px}.vt b{display:block;font:800 1.35rem var(--display);font-variant-numeric:tabular-nums}.vt span{font-size:12px;color:var(--ink2)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.chain div{flex:1 1 110px;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px;position:relative}.chain div b{display:block;font-size:12px;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.wf svg{width:100%;height:auto;overflow:visible}.wf text{fill:var(--ink2);font:11px var(--body)}
+/* deck */
+.dk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}@media (max-width:980px){.dk{grid-template-columns:1fr}}
+.dkbox{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.dkbox.full{position:fixed;inset:0;z-index:50;border-radius:0;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
+.dkscale{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0}
+.dkbox.full .dkscale{left:50%;top:50%;transform-origin:50% 50%}
+.sld{position:absolute;inset:0;padding:48px 56px;display:flex;flex-direction:column;gap:18px;font-family:var(--body);background:var(--s-bg);color:var(--s-ink);overflow:hidden}
+.sld::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--s-acc)}
+.sld .k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--s-acc2)}
+.sld h3{margin:0;font:800 40px/1.05 var(--display);letter-spacing:-.02em;color:var(--s-ink)}
+.sld h3.xl{font-size:56px}
+.sld .sub{font-size:22px;color:var(--s-mut)}
+.sld .big{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+.sld .big div{background:var(--s-card);border-radius:16px;padding:18px;border:1px solid var(--s-line)}
+.sld .big b{display:block;font:800 40px var(--display);color:var(--s-acc2);line-height:1.05}.sld .big span{font-size:15px;color:var(--s-mut)}
+.sld .cards{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:16px}.sld .cards div{background:var(--s-card);border-radius:16px;padding:18px;border:1px solid var(--s-line)}
+.sld .cards h4{margin:0 0 6px;font:800 20px var(--display);color:var(--s-ink)}.sld .cards p{margin:0;font-size:16px;color:var(--s-mut);line-height:1.4}
+.sld table{border-collapse:collapse;width:100%;font-size:16px}.sld th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--s-acc2);padding:8px 10px;border-bottom:2px solid var(--s-line)}.sld td{padding:9px 10px;border-bottom:1px solid var(--s-line);color:var(--s-ink);vertical-align:top}
+.sld .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}.sld .steps div{background:var(--s-card);border-radius:16px;padding:16px;border:1px solid var(--s-line);border-top:6px solid var(--s-acc)}
+.sld .steps b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--s-acc2)}.sld .steps h4{margin:4px 0;font:800 19px var(--display);color:var(--s-ink)}.sld .steps p{margin:0;font-size:15px;color:var(--s-mut);line-height:1.35}
+.sld .chn{display:flex;gap:10px;align-items:stretch}.sld .chn div{flex:1;background:var(--s-card);border:1px solid var(--s-line);border-radius:14px;padding:14px;font-size:15px;color:var(--s-mut);position:relative}.sld .chn div+div::before{content:"›";position:absolute;left:-14px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--s-acc2)}.sld .chn b{display:block;font:800 17px var(--display);color:var(--s-ink);margin-bottom:4px}
+.sld .ex{background:var(--s-card);border-left:6px solid var(--s-acc);border-radius:10px;padding:12px 16px;font-size:17px;color:var(--s-ink)}
+.sld .foot{margin-top:auto;font-size:12px;color:var(--s-mut);display:flex;gap:10px;align-items:center}.sld .foot sup a{color:var(--s-acc2);text-decoration:none;font-weight:700}
+.sld .pg{position:absolute;right:24px;bottom:16px;font-size:12px;color:var(--s-mut)}
+[data-tpl="sun"]{--s-bg:#FFF8EC;--s-ink:#10222B;--s-mut:#4A5E69;--s-card:#FFFFFF;--s-line:#F0DFC2;--s-acc:#FF9F1C;--s-acc2:#B26500}
+[data-tpl="night"]{--s-bg:#0C1624;--s-ink:#EAF1F4;--s-mut:#AABDC7;--s-card:#16273A;--s-line:#25405C;--s-acc:#FFB43A;--s-acc2:#3DD9C5}
+[data-tpl="paper"]{--s-bg:#F4F1EA;--s-ink:#1D2B22;--s-mut:#526257;--s-card:#FBFAF6;--s-line:#DAD4C4;--s-acc:#1E5631;--s-acc2:#1E5631}
+.notes{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:480px;overflow:auto;font-size:14px}
+.notes h4{margin:0;font:800 1.05rem var(--display)}.notes p{margin:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.thumbs button{flex:0 0 auto;min-height:44px;min-width:44px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:700 13px var(--body);cursor:pointer;padding:0 10px}.thumbs button[aria-current="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.dkctl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:8px;z-index:3;background:rgba(0,0,0,.6);border-radius:12px;padding:8px;transition:opacity .4s}
+.dkbox.full .dkctl{display:flex}.dkctl button{min-height:44px;min-width:44px;border-radius:8px;border:0;background:#fff;color:#000;font:700 14px var(--body);cursor:pointer}
+.dkbox.full.idle .dkctl{opacity:0;pointer-events:none}.dkbox.full.idle{cursor:none}
+/* idle hide for tour */
+body.touring.idle #tbar.vox{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+body.touring.idle #tbar.capsonly #tctl{display:none}
+#tbar{transition:opacity .5s,transform .5s}
+
+.pbi-side .seg{width:100%}.pbi-side .seg button{flex:1;padding:0 4px;min-width:0}
+</style>
+
+<div class="tag" aria-label="Najimdeen Yoonus">N. YOONUS</div>
+<div id="prog" aria-hidden="true"></div>
+<div id="guide" aria-hidden="true"><svg viewBox="0 0 96 64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="14" width="27" height="25" rx="4" fill="#FF9F1C" stroke="#10222B" stroke-width="2"/><rect x="6" y="20" width="19" height="3" rx="1.5" fill="#10222B" opacity=".35"/>
+  <path d="M20 46 Q16 30 30 29 H48 V46 Z" fill="#0B7A70" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="22" y="44" width="52" height="6" rx="3" fill="#0B7A70" stroke="#10222B" stroke-width="2"/>
+  <path d="M74 46 L69 22" stroke="#10222B" stroke-width="4" stroke-linecap="round"/><path d="M63 21 H76" stroke="#10222B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 41 L42 22 Q44 17 50 20 L54 38 Z" fill="#E8F1F5" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M50 25 L66 22" stroke="#E8F1F5" stroke-width="6" stroke-linecap="round"/><path d="M50 25 L66 22" stroke="#10222B" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+  <path d="M46 40 L58 44 L58 51" fill="none" stroke="#10222B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="13" r="7" fill="#8D5A3B" stroke="#10222B" stroke-width="2"/>
+  <path d="M37 13 A9 9 0 0 1 55 13 L55 14.5 L37 14.5 Z" fill="#FF9F1C" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="50" y="11" width="7" height="4" rx="1.5" fill="#10222B"/>
+  <path d="M42 16 L44 21" stroke="#10222B" stroke-width="1.5"/>
+  <g><circle cx="20" cy="52" r="9" fill="#10222B"/><circle cx="20" cy="52" r="4" fill="#E8F1F5"/><g class="spin"><path d="M20 44 V60 M12 52 H28" stroke="#E8F1F5" stroke-width="1.5"/></g></g>
+  <g><circle cx="78" cy="52" r="9" fill="#10222B"/><circle cx="78" cy="52" r="4" fill="#E8F1F5"/><g class="spin"><path d="M78 44 V60 M70 52 H86" stroke="#E8F1F5" stroke-width="1.5"/></g></g>
+</svg></div>
+<button id="tourBtn" type="button" aria-label="Play the guided tour with voice">▶ Voice tour</button>
+<div id="tbar" role="region" aria-label="Guided tour">
+  <div id="tcap" aria-live="polite"></div>
+  <div id="tNote" class="muted" style="font-size:12px"></div>
+  <div id="tctl">
+    <button id="tPrev" aria-label="Previous stop">⏮</button><button id="tPause" aria-label="Pause">⏸ Pause</button><button id="tNext" aria-label="Next stop">⏭</button>
+    <button id="tMute" aria-pressed="false">🔊 Voice on</button><button id="tStop">✕ End tour</button>
+    <span class="sp" id="tStep"></span>
+  </div>
+</div>
+
+<nav class="rail" aria-label="Chapters" id="rail"></nav>
+<div class="hud" id="hud" hidden aria-live="off"><span>Riders on the road <b id="hr">0</b></span><span>Vendors verified <b id="hv">0</b> of <b id="ht">0</b></span><span>Rider satisfaction <b id="hs">—</b></span><span>Customer satisfaction <b id="hc">—</b></span></div>
+<div class="cue" id="cue" aria-hidden="true">Keep scrolling<i></i></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+<section class="ch" id="ch0" data-name="Board meeting">
+  <div class="wrap"><div class="card hero stay">
+    <div class="eyebrow">Board meeting · Expansion Associate, Nigeria</div>
+    <h1>Opening the next Nigerian city starts with one rider.</h1>
+    <p class="lead">I am Najimdeen Yoonus. I run a cocoa and cashew buying unit in Nigeria and I am applying to Glovo. I read up on how Glovo grew in Nigeria, and this is how I would learn a new city, from rider 1 to a city that runs itself.</p>
+    <div class="btns"><a class="btn primary" href="#ch1">Start the tour</a><button class="btn" id="tourHero" type="button">▶ Play with voice</button><a class="btn" href="#ch8">Why me</a></div>
+  </div></div>
+</section>
+<section class="ch right" id="ch1" data-name="Lagos">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">What I learned · Lagos</div>
+    <h2>Lagos shows it works at scale.</h2>
+    <p class="lead">Glovo reports about 2,400 riders and 6,000+ partner stores across Nigeria, and says Lagos is over 70% of its national footprint (May 2025).<sup class="rf"><a href="#ref-1">1</a></sup></p>
+    <ul class="list">
+      <li><b>Food</b><span>Food brings customers in, and quick commerce grows on top of it. Glovo reports quick-commerce sales up 76% in 2024.<sup class="rf"><a href="#ref-1">1</a></sup></span></li>
+      <li><b>Speed</b><span>TechCabal reports Glovo saying every 10 minutes of delay cuts reorders by 20%,<sup class="rf"><a href="#ref-3">3</a></sup> so prep time and accurate vendor locations matter most.</span></li>
+      <li><b>Local</b><span>Glovo builds on local food and neighbourhood stores, with chains such as Chicken Republic as anchors.<sup class="rf"><a href="#ref-15">15</a></sup></span></li>
+    </ul>
+    <span class="badge">Sources 1, 3 and 15 are listed at the bottom of the page</span>
+  </div></div>
+</section>
+<section class="ch" id="ch2" data-name="Day 1">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">Day 1 · one rider</div>
+    <h2>A new city starts with one rider and a few vendors.</h2>
+    <p class="lead">Before the first order I know who my vendors and my first rider are. Nothing runs on trust alone.</p>
+    <ul class="list">
+      <li><b>Vendors</b><span>Register, verify and sign a clear agreement.</span></li>
+      <li><b>Riders</b><span>Check ID, vehicle papers and insurance, sign an agreement, one ID per rider.</span></li>
+      <li><b>Me</b><span>I walk the street myself and see it with my own eyes.</span></li>
+    </ul>
+    <span class="badge">How I work</span>
+  </div></div>
+</section>
+<section class="ch right" id="ch3" data-name="Week 2">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">Week 2 · a few riders</div>
+    <h2>The data is clean before the city grows.</h2>
+    <p class="lead">On the ground I tag each vendor in the right place, time how long food really takes, and retrain partners on prep time. Information starts flowing from shops and riders to the team.</p>
+    <p class="muted">Duplicates and false entries get caught here, not at month-end.</p>
+  </div></div>
+</section>
+<section class="ch" id="ch4" data-name="Month 3">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">Month 3 · a working city</div>
+    <h2>Riders stay happy when the plan is fair and clear.</h2>
+    <p class="lead">I plan rider shifts, size incentives in naira before I spend them, and keep a daily line open with riders and vendors, so problems reach me in hours.</p>
+    <p>Happy vendors send accurate orders. Happy riders stay. Happy customers come back, and that is the satisfaction I watch next to the orders.</p>
+    <p class="muted">AI cleans the data, drafts the summaries and the weekly email. I check every result before it goes out.</p>
+    <span class="badge">Satisfaction figures are illustrative</span>
+  </div></div>
+</section>
+<section class="ch right" id="ch5" data-name="Month 12 to 18">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">Month 12 to 18 · a city that runs itself</div>
+    <h2>A playbook, a trained local team and a weekly dashboard.</h2>
+    <div class="kpis">
+      <div class="kpi"><b>Orders</b><span>per week</span></div>
+      <div class="kpi"><b>Delivery time</b><span>minutes</span></div>
+      <div class="kpi"><b>Rider supply</b><span>riders per shift</span></div>
+      <div class="kpi"><b>Cost per order</b><span>in naira</span></div>
+    </div>
+    <p class="muted">I work in Excel and Power BI, I use SQL at a working level, and I use Claude every day. A dashboard, a SQL lab and an ROI calculator are at the end of this page.</p>
+    <span class="badge">The four measures in the job description</span>
+  </div></div>
+</section>
+<section class="ch right" id="ch6" data-name="Next cities">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">Then the next city</div>
+    <h2>One city at a time, each to 100% before the next.</h2>
+    <p class="lead">Glovo already runs Lagos, Abuja, Ibadan and Port Harcourt.<sup class="rf"><a href="#ref-9">9</a>,<a href="#ref-10">10</a>,<a href="#ref-11">11</a></sup> In this sketch, Ibadan carries Ilorin, Ilorin carries Kaduna, and the chain goes on to Kano.</p>
+    <span class="badge">My sketch, not a Glovo plan. Glovo has said more Nigerian locations are planned for 2026 but has not named them.<sup class="rf"><a href="#ref-2">2</a></sup></span>
+  </div></div>
+</section>
+<section class="ch" id="ch7" data-name="Where I've worked">
+  <div class="wrap"><div class="card">
+    <div class="eyebrow">Where I've worked</div>
+    <h2>From the cocoa belt to the north.</h2>
+    <ul class="legend">
+      <li><i style="background:#2FB36B"></i><span><b>Nigeria:</b> Ilesha, Ondo, Ilorin, and Kano (NYSC year)</span></li>
+      <li><i style="background:#2FB36B"></i><span><b>Uganda and DRC:</b> traceability data for 14 units, managed from Nigeria</span></li>
+            <li><i style="background:#FF9F1C"></i><span>Glovo today: Lagos, Abuja, Ibadan, Port Harcourt</span></li>
+    </ul>
+    <span class="badge">Glovo's 2025 release counts 11 cities; TechCabal counts four metro areas<sup class="rf"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></span>
+  </div></div>
+</section>
+<section class="ch right" id="ch8" data-name="Why me">
+  <div class="wrap"><div class="card wide stay">
+    <div class="eyebrow">Why me</div>
+    <h2>I have done this on the ground, and I am ready to learn the rest.</h2>
+    <div class="stats">
+      <div class="stat"><b>2,500+ MT</b><span>cocoa, co-led (2025)</span></div>
+      <div class="stat"><b>2,000+ MT</b><span>cashew, co-led (2026)</span></div>
+      <div class="stat"><b>+50%</b><span>volume in Ondo before season close</span></div>
+    </div>
+    <p>I run a full buying unit: arrivals, weight variance, funding, cycle time, and the relationships with buying agents and farmer groups. I go to the field myself, so every report I send is one I have checked.</p>
+    <p>I led the redesign and handover of a traceability system across 28 units in 3 countries, trained 100+ staff in 14 days, paid $200,000+ in premiums digitally to 35,000+ farmers, and cut manual reporting by over 70% with Excel, Power Query and VBA.</p>
+    <p class="muted">I work with integrity, I share clear data, and I am not afraid of a new problem. I want the chance to show it.</p>
+        <div class="links">
+      <a href="#room">Work room: dashboard, SQL, ROI, presentation ↓</a>
+      <a href="Najimdeen_Yoonus_CV_Glovo.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a href="https://github.com/Najimdev/Project-Portfolio" target="_blank" rel="noopener">GitHub: Project-Portfolio</a>
+      <a href="https://www.linkedin.com/in/najimdeen-yoonus" target="_blank" rel="noopener">LinkedIn: najimdeen-yoonus</a>
+      <a href="mailto:najimdeenyoonus@gmail.com">najimdeenyoonus@gmail.com</a>
+    </div>
+    <p class="foot">Based in Ilorin, Nigeria.</p>
+  </div></div>
+</section>
+</main>
+
+<section class="room" id="room" aria-label="Work room">
+  <div class="card stay roomcard">
+    <div class="eyebrow">Work room · try everything</div>
+    <h2>What I would use in week one, ready to click.</h2>
+    <p class="lead">A dashboard, a SQL lab, a value calculator, a live presentation, a data clean-up tool and my playbook. All built from the job description.</p>
+    <span class="badge">Sample data and my assumptions, not Glovo data. Real facts carry a number that points to the references at the bottom.</span>
+    <div class="tabs" role="tablist" aria-label="Work room" id="tabs">
+      <button role="tab" id="tDash" aria-controls="pDash" aria-selected="true">Dashboard</button>
+      <button role="tab" id="tSql" aria-controls="pSql" aria-selected="false" tabindex="-1">SQL lab</button>
+      <button role="tab" id="tVal" aria-controls="pVal" aria-selected="false" tabindex="-1">Value and ROI</button>
+      <button role="tab" id="tDeck" aria-controls="pDeck" aria-selected="false" tabindex="-1">Live presentation</button>
+      <button role="tab" id="tClean" aria-controls="pClean" aria-selected="false" tabindex="-1">Data clean-up</button>
+      <button role="tab" id="tPlay" aria-controls="pPlay" aria-selected="false" tabindex="-1">Playbook</button>
+    </div>
+    <div class="panel" id="pDash" role="tabpanel" aria-labelledby="tDash">
+      <p class="lead">A weekly page a city team could open every Monday. Filter it, click it, and watch every visual respond.</p>
+      <div class="pbi" id="pbi">
+        <div class="pbi-top"><i></i><b>Expansion cities · weekly operations</b><span class="tag2">Sample data</span><button class="sbtn" id="dReset" type="button">Reset filters</button></div>
+        <div class="pbi-body">
+          <aside class="pbi-side" aria-label="Filters">
+            <h5>City</h5><div class="chips" id="dCities"></div>
+            <h5>Period</h5><div class="seg" id="dPeriod"><button type="button" data-p="4">4w</button><button type="button" data-p="8">8w</button><button type="button" data-p="13" aria-pressed="true">13w</button><button type="button" data-p="26">26w</button></div>
+            <h5>Trend metric</h5><select id="dMetric" aria-label="Trend metric"></select>
+            <h5>Options</h5>
+            <label class="ck"><input type="checkbox" id="dCmp" checked> Compare with prior period</label>
+            <label class="ck"><input type="checkbox" id="dTgt" checked> Show target line</label>
+            <label class="ck"><input type="checkbox" id="dTot"> Show total line</label>
+          </aside>
+          <div class="pbi-main">
+            <div class="kcards" id="dK"></div>
+            <div class="vg2">
+              <div class="vis"><h4 id="dTrendT"></h4><div id="dTrend"></div><div class="leg" id="dLeg"></div></div>
+              <div class="vis"><h4>Delivery time by city, latest week (click a bar to filter)</h4><div id="dBar"></div></div>
+            </div>
+            <div class="vg3">
+              <div class="vis"><h4>Orders by weekday and hour</h4><div id="dHeat"></div></div>
+              <div class="vis"><h4>Where each order's revenue goes</h4><div id="dDon"></div></div>
+              <div class="vis"><h4>City table</h4><div id="dMx" style="overflow-x:auto"></div></div>
+            </div>
+            <p class="pbi-note" id="dNote"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="pSql" role="tabpanel" aria-labelledby="tSql" hidden>
+      <p class="lead">Four queries a city team would use every week. Click any highlighted word to see what the function does, what it calls, and a small example.</p>
+      <div class="seg" id="sqlTabs" style="flex-wrap:wrap"></div>
+      <p id="sqlWords" class="muted"></p>
+      <div class="sqlg">
+        <div><pre class="sqlx"><code id="sqlq"></code></pre><p id="sqlReads" style="font-size:13px;margin:8px 0 0"></p></div>
+        <div class="box fnbox" id="fnbox"></div>
+      </div>
+      <div class="eyebrow">Sample output, computed from the dashboard's sample weeks</div>
+      <div class="box sw" id="sqlRes"></div>
+      <p class="muted" style="font-size:13px">PostgreSQL-style syntax. The tables and columns are an illustrative schema, not Glovo's. I would adapt each query to the real schema and check its totals against an existing report before trusting it.</p>
+    </div>
+    <div class="panel" id="pVal" role="tabpanel" aria-labelledby="tVal" hidden>
+      <p class="lead">How I would link time, satisfaction, ratings and ROI to value before spending a naira. Move any input and everything below recalculates.</p>
+      <span class="badge">Inputs are my assumptions, not Glovo data. Replace them with real figures.</span>
+      <div class="valg">
+        <div class="box" id="valCtl" style="display:flex;flex-direction:column;gap:14px"></div>
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div class="vtiles" id="vTiles"></div>
+          <div class="chain" id="vChain"></div>
+          <div class="box wf"><div id="vWf"></div></div>
+          <div class="box sw" id="vSens"></div>
+        </div>
+      </div>
+      <h3 style="margin:8px 0 0;font:800 1.3rem var(--display)">Rider utilisation: deliveries per rider hour</h3>
+      <p class="muted">The classic city-launch question: a rider averages 1.5 deliveries an hour. What does raising it do to cost per order?</p>
+      <div class="valg">
+        <div class="box" style="display:flex;flex-direction:column;gap:10px">
+          <div class="ctl"><label for="u_pay">Rider pay per hour (₦, my assumption)</label><input type="range" id="u_pay" min="800" max="3000" step="50" value="1800"><output id="o_u_pay"></output></div>
+          <div class="ctl"><label for="u_d0">Deliveries per hour now</label><input type="range" id="u_d0" min="0.5" max="4" step="0.1" value="1.5"><output id="o_u_d0"></output></div>
+          <div class="ctl"><label for="u_d1">Deliveries per hour after the change</label><input type="range" id="u_d1" min="0.5" max="4" step="0.1" value="2"><output id="o_u_d1"></output></div>
+          <div class="ctl"><label for="u_ord">Orders per week</label><input type="range" id="u_ord" min="500" max="15000" step="100" value="4000"><output id="o_u_ord"></output></div>
+        </div>
+        <div class="vtiles" id="uOut" style="align-content:start"></div>
+      </div>
+      <p class="muted" style="font-size:13px">Ways to raise it: batch nearby orders, cut restaurant waiting, place riders near demand, and match slots to the hourly heat map on the dashboard.</p>
+    </div>
+    <div class="panel" id="pDeck" role="tabpanel" aria-labelledby="tDeck" hidden>
+      <p class="lead">A 15-slide presentation I could give to a hiring panel. Each slide has presentation notes beside it. Press Present for full screen, or Play to hear it narrated.</p>
+      <div class="row">
+        <div class="seg" id="dkTpl" aria-label="Template"><button type="button" data-t="sun" aria-pressed="true">Sunrise</button><button type="button" data-t="night" aria-pressed="false">Night</button><button type="button" data-t="paper" aria-pressed="false">Paper</button></div>
+        <button class="sbtn pri" id="dkFull" type="button">⛶ Present</button>
+        <button class="sbtn" id="dkPlay" type="button">▶ Play with voice</button>
+        <a class="sbtn" href="Najimdeen_Glovo_Expansion_Deck.pptx" style="text-decoration:none;display:inline-flex;align-items:center">Download PowerPoint</a>
+      </div>
+      <div class="dk">
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div class="dkbox" id="dkBox"><div class="dkscale" id="dkScale" data-tpl="sun"></div>
+            <div id="dkCap" style="display:none;position:absolute;left:5%;right:5%;bottom:64px;background:rgba(0,0,0,.72);color:#fff;border-radius:10px;padding:10px 14px;font-size:16px;z-index:2"></div>
+            <div class="dkctl" id="dkCtl"><button id="dkPrev2" type="button" aria-label="Previous">←</button><button id="dkPlay2" type="button" aria-label="Play or stop narration">▶</button><button id="dkNext2" type="button" aria-label="Next">→</button><button id="dkExit" type="button">Exit</button></div>
+          </div>
+          <div class="row"><button class="sbtn" id="dkPrev" type="button" aria-label="Previous slide">←</button><span id="dkSn" class="muted"></span><button class="sbtn" id="dkNext" type="button" aria-label="Next slide">→</button></div>
+          <div class="thumbs" id="dkThumbs"></div>
+        </div>
+        <div class="notes" id="dkNotes" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="panel" id="pClean" role="tabpanel" aria-labelledby="tClean" hidden>
+      <p class="lead">A small clean-up tool. It fixes what it can, flags what needs a person, and removes what it should not keep. Try the sample, or drop in your own CSV.</p>
+      <div class="row">
+        <div class="seg" id="dsSeg"><button aria-pressed="true" data-d="orders">Orders</button><button aria-pressed="false" data-d="riders">Riders (personal data)</button></div>
+        <button class="sbtn pri" id="runBtn">Run clean-up</button>
+        <label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">Use my own CSV<input type="file" id="csvIn" accept=".csv,text/csv" hidden></label>
+        <label style="font-size:14px;display:inline-flex;gap:8px;align-items:center" id="maskWrap"><input type="checkbox" id="mask" checked> Mask personal data</label>
+      </div>
+      <p class="muted" style="font-size:13px">Runs in your browser. Nothing is uploaded. Sample names and numbers are invented.</p>
+      <div class="sum" id="sum" hidden></div>
+      <div class="box sw"><table class="t" id="dtbl"></table></div>
+      <div class="row"><button class="sbtn" id="dl" hidden>Download cleaned CSV</button><span class="muted" id="dnote" style="font-size:13px"></span></div>
+    </div>
+
+    <div class="panel" id="pPlay" role="tabpanel" aria-labelledby="tPlay" hidden>
+<h3 style="margin:0;font:800 1.3rem var(--display)">Pick the next city</h3>    <div class="panel" >
+      <span class="badge">My first-pass judgment, not data. Real scoring needs Glovo's data.</span>
+      <p class="lead">Which city next, after Ibadan? Move the sliders to say what matters most and the ranking updates. Scores are 1 to 5.</p>
+      <div class="two">
+        <div class="box" style="display:flex;flex-direction:column;gap:10px" id="sliders"></div>
+        <div class="box"><div class="sw"><table class="t" id="rank"></table></div></div>
+      </div>
+      <div class="cols3">
+        <div class="box"><h4>Data I would ask for</h4><p>Orders by area, vendor pipeline, rider applications, and search demand from the app.</p></div>
+        <div class="box"><h4>Gates before the next city</h4><p>All vendors verified, delivery time on target for four weeks in a row, rider churn steady, cost per order falling. Targets set with the city team.</p></div>
+        <div class="box"><h4>What I would check on the ground</h4><p>Real prep times, vendor locations, rider supply at peak hours, and who the local anchors are.</p></div>
+      </div>
+    </div>
+
+
+<h3 style="margin:8px 0 0;font:800 1.3rem var(--display)">Daily and weekly reports</h3>    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="badge">Invented numbers, same as the scorecard above</span>
+      <div class="seg" id="repSeg"><button aria-pressed="true" data-r="w">Weekly report</button><button aria-pressed="false" data-r="d">Daily report</button></div>
+      <div class="box mail" id="rep"></div>
+    </div>
+
+
+<h3 style="margin:8px 0 0;font:800 1.3rem var(--display)">How I work</h3>    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="cols3">
+        <div class="box"><h4>Daily</h4><p>Three lines to my manager at the end of the day: done, blocked, tomorrow. Problems reach me in hours, so I pass them on in hours.</p></div>
+        <div class="box"><h4>Weekly</h4><p>The four numbers, what changed, why, what I will do next, and what I need. One page, same shape every week.</p></div>
+        <div class="box"><h4>Feedback</h4><p>I bring questions to every check-in, write down what I am told, and show the change the week after.</p></div>
+      </div>
+      <div class="eyebrow">My plan for the first 90 days</div>
+      <div class="cols3">
+        <div class="box"><h4>Days 1 to 30 · Learn</h4><p>Learn the city numbers, the tools and the partners. Ride along with riders, visit vendors, and learn how the weekly report is built.</p></div>
+        <div class="box"><h4>Days 31 to 60 · Fix one thing</h4><p>Pick one KPI with my manager, size the fix in naira, test it, and report the result either way.</p></div>
+        <div class="box"><h4>Days 61 to 90 · Propose</h4><p>Bring a next-city case: scoring, risks, gates and a plan the city team has already read.</p></div>
+      </div>
+      <p class="muted">I use Claude daily to clean data and draft summaries. I check every result before it goes out.</p>
+    </div>
+
+    </div>
+  </div>
+</section>
+<section class="refs" id="refs" aria-label="References">
+  <div class="card stay refcard">
+    <div class="eyebrow">References</div>
+    <h2>Where the facts come from</h2>
+    <p class="muted">A small number after a fact points here. Number 16 means the figure is my own sample or assumption. Company-reported figures are not audited.</p>
+    <ol id="refList"></ol>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mqDark=matchMedia('(prefers-color-scheme: dark)');
+function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':mqDark.matches;}
+var $=function(id){return document.getElementById(id);};
+var secs=[].slice.call(document.querySelectorAll('.ch'));
+var SIDES=secs.map(function(s){return s.classList.contains('right')?1:-1;});
+
+/* ---------- page UI ---------- */
+document.documentElement.classList.add('js');
+var cue=$('cue'),cards=[].slice.call(document.querySelectorAll('.card'));
+function cardState(c){return c._st||(c._st={timer:null,started:false});}
+function resetCard(c){var st=cardState(c);clearTimeout(st.timer);st.started=false;c.classList.remove('gone');var t=c.querySelector('.timer');if(t)t.classList.remove('run');}
+function startTimer(c){
+  var st=cardState(c);if(st.started||c.classList.contains('stay')||reduce||innerWidth<=720)return;st.started=true;
+  var words=(c.innerText||'').split(/\s+/).length,ms=Math.max(7000,words*300+3000);
+  var t=c.querySelector('.timer');if(!t){t=document.createElement('div');t.className='timer';c.appendChild(t);}
+  t.style.setProperty('--dur',ms+'ms');void t.offsetWidth;t.classList.add('run');
+  st.timer=setTimeout(function(){c.classList.add('gone');cue.classList.add('on');},ms);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var c=e.target,ratio=e.intersectionRatio,hh=e.intersectionRect.height,need=Math.min(c.getBoundingClientRect().height,innerHeight)*0.6;
+    if(ratio>=0.2||hh>=need*0.5){
+      if(!c.classList.contains('in')){c.classList.add('in');cue.classList.remove('on');}
+      if(hh>=need)startTimer(c);
+    }else if(!e.isIntersecting||ratio<0.05){c.classList.remove('in');resetCard(c);}
+  });},{threshold:[0,0.05,0.2,0.4,0.6,0.8,1]});
+  cards.forEach(function(c){io.observe(c);});
+}else{cards.forEach(function(c){c.classList.add('in');});}
+var rail=$('rail');
+secs.forEach(function(s){
+  var b=document.createElement('button');b.className='dot';b.type='button';b.setAttribute('aria-label',s.getAttribute('data-name'));
+  b.onclick=function(){s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});};rail.appendChild(b);
+});
+var dots=[].slice.call(rail.children);
+function markDot(p){var n=Math.round(p);dots.forEach(function(d,i){if(i===n)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+var hud=$('hud'),hr=$('hr'),hv=$('hv'),ht=$('ht'),hs=$('hs'),hc=$('hc'),hudCache='';
+function setHud(show,r,v,t,rs,cs){
+  hud.hidden=!show;var key=r+'|'+v+'|'+t+'|'+rs+'|'+cs;if(key===hudCache)return;hudCache=key;
+  hr.textContent=String(r);hv.textContent=String(v);ht.textContent=String(t);hs.textContent=rs<0?'—':rs+'%';hc.textContent=cs<0?'—':cs+'%';
+}
+var centers=[];
+function measure(){centers=secs.map(function(s){var r=s.getBoundingClientRect();return r.top+scrollY+r.height/2;});}
+function chapterPos(){
+  var vp=scrollY+innerHeight/2;if(vp<=centers[0])return 0;
+  for(var i=0;i<centers.length-1;i++){if(vp<centers[i+1])return i+(vp-centers[i])/(centers[i+1]-centers[i]);}
+  return centers.length-1;
+}
+measure();
+if(window.ResizeObserver){new ResizeObserver(measure).observe(document.body);}
+addEventListener('load',measure);
+function noGL(){document.body.classList.add('no-gl');markDot(0);addEventListener('scroll',function(){markDot(chapterPos());},{passive:true});}
+if(!window.THREE){noGL();return;}
+var renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true});}catch(e){noGL();return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+
+/* ---------- scene basics ---------- */
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(44,1,1,1400);
+var hemi=new THREE.HemisphereLight(0xffffff,0x889999,0.9);scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xffffff,0.8);sun.position.set(30,60,25);scene.add(sun);
+var S=14,TZ=-70,TOPY=40;
+var PAL={
+ day:{bg:0xCFE3EE,ground:0xE6ECEE,road:0xA3B3BA,b:[0xF2B98C,0xE59B86,0xA9CFCB,0xF0DDB8,0xB9C6E6],grey:0xC9D1D5,hemiSky:0xffffff,hemiGround:0x9aa9a8,hemi:0.95,sun:0xffffff,sunI:0.8,win:0.12,room:0.5,accent:0xFF9F1C,teal:0x0FA595,land:0xDDE5D6},
+ dusk:{bg:0x0C1624,ground:0x101D2C,road:0x1A2B3E,b:[0x2D4361,0x38506E,0x2E4A5D,0x453F5E,0x34506A],grey:0x1E2B38,hemiSky:0x5b7aa8,hemiGround:0x0b1320,hemi:0.6,sun:0x8fb4ff,sunI:0.35,win:1.2,room:1.1,accent:0xFFB43A,teal:0x3DD9C5,land:0x1B2A3A}
+};
+var pal=PAL.day;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var rand=rng(11);
+function mkCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function stdMat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?0.85:r});}
+var boxG=new THREE.BoxGeometry(1,1,1),sphG=new THREE.SphereGeometry(1,14,10),cylG=new THREE.CylinderGeometry(1,1,1,16),coneG=new THREE.ConeGeometry(1,1,18);
+function addBox(p,m,w,h,d,x,y,z){var o=new THREE.Mesh(boxG,m);o.scale.set(w,h,d);o.position.set(x,y+h/2,z);p.add(o);return o;}
+function addCyl(p,m,r,h,x,y,z){var o=new THREE.Mesh(cylG,m);o.scale.set(r,h,r);o.position.set(x,y+h/2,z);p.add(o);return o;}
+function addDome(p,m,r,sy,x,y,z){var o=new THREE.Mesh(sphG,m);o.scale.set(r,r*sy,r);o.position.set(x,y,z);p.add(o);return o;}
+function labelSprite(text,bg){
+  var c=mkCanvas(320,80),x=c.getContext('2d');
+  x.fillStyle=bg||'#FF9F1C';x.fillRect(0,0,320,80);
+  x.fillStyle='#10222B';x.font='600 34px Figtree, Segoe UI, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,160,42);
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  s.scale.set(10,2.5,1);return s;
+}
+
+var smileTex=(function(){var c=mkCanvas(64,64),x=c.getContext('2d');x.fillStyle='#FFD23F';x.beginPath();x.arc(32,32,29,0,7);x.fill();x.strokeStyle='#10222B';x.lineWidth=4;x.stroke();x.fillStyle='#10222B';x.beginPath();x.arc(22,26,4,0,7);x.arc(42,26,4,0,7);x.fill();x.beginPath();x.arc(32,36,13,0.15*Math.PI,0.85*Math.PI);x.stroke();return new THREE.CanvasTexture(c);})();
+var smileMat=new THREE.SpriteMaterial({map:smileTex,transparent:true});
+function smiley(sc){var sp=new THREE.Sprite(smileMat);sp.scale.set(sc,sc,1);sp.visible=false;return sp;}
+/* ---------- street: ground, roads, sparse buildings, vendors ---------- */
+var groundMat=new THREE.MeshBasicMaterial({color:0xE6ECEE});
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),groundMat);ground.rotation.x=-Math.PI/2;scene.add(ground);
+var roadMat=new THREE.MeshBasicMaterial({color:0xA3B3BA});
+for(var k=-3;k<=3;k++){
+  var r1=new THREE.Mesh(boxG,roadMat);r1.scale.set(2.6,0.05,90);r1.position.set(k*S,0.03,0);scene.add(r1);
+  var r2=new THREE.Mesh(boxG,roadMat);r2.scale.set(90,0.05,2.6);r2.position.set(0,0.03,k*S);scene.add(r2);
+}
+var winMap=mkCanvas(64,128),winEm=mkCanvas(64,128);
+(function(){
+  var a=winMap.getContext('2d'),e=winEm.getContext('2d');
+  a.fillStyle='#ffffff';a.fillRect(0,0,64,128);e.fillStyle='#000';e.fillRect(0,0,64,128);
+  for(var r=0;r<8;r++)for(var c=0;c<4;c++){var x=6+c*15,y=6+r*15;a.fillStyle='#b4c0c6';a.fillRect(x,y,9,9);if(rand()<0.6){e.fillStyle='#fff';e.fillRect(x,y,9,9);}}
+})();
+var H=[5,9,14],bmats=[],greyC=new THREE.Color(),tmpC=new THREE.Color(),palCols=[];
+H.forEach(function(h,t){
+  var tm=new THREE.CanvasTexture(winMap),te=new THREE.CanvasTexture(winEm);
+  [tm,te].forEach(function(x){x.wrapS=x.wrapT=THREE.RepeatWrapping;x.repeat.set(1,h/6);});
+  bmats[t]=[];for(var c=0;c<5;c++){bmats[t][c]=new THREE.MeshStandardMaterial({map:tm,emissiveMap:te,emissive:0xFFD27A,emissiveIntensity:0,roughness:0.85});}
+});
+var blocks=[];
+for(var bx=0;bx<6;bx++)for(var bz=0;bz<6;bz++)blocks.push({x:(bx-2.5)*S,z:(bz-2.5)*S});
+for(var s=blocks.length-1;s>0;s--){var j=Math.floor(rand()*(s+1));var tmp=blocks[s];blocks[s]=blocks[j];blocks[j]=tmp;}
+var NV=14,vendors=[];var darkMat=stdMat(0x22303a,0.7),skinMat=stdMat(0x8d5a3b,0.8);
+var shopCols=[0xE86A4A,0x3BA676,0x4C7FB8,0xE0B341,0x8A6BB8];
+var TARGET=new THREE.Vector3(0,TOPY-3,TZ+10);
+var flowLineMat=new THREE.LineBasicMaterial({color:0xFF9F1C,transparent:true,opacity:0.4});
+var flowDotMat=new THREE.MeshBasicMaterial({color:0xFF9F1C,transparent:true,opacity:1});
+blocks.forEach(function(b,i){
+  if(i<NV){
+    var g=new THREE.Group();g.position.set(b.x,0,b.z);scene.add(g);
+    addBox(g,stdMat(shopCols[i%5],0.7),4,2.6,4,0,0,0);addBox(g,stdMat(0xF3F0E6,0.7),4.8,0.4,2.2,0,2.6,1.6);
+    var st=new THREE.MeshBasicMaterial({color:0xFF9F1C});
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.18,8,36),st);ring.rotation.x=Math.PI/2;ring.position.y=0.25;g.add(ring);
+    addCyl(g,st,0.1,3,0,3,0);var beacon=new THREE.Mesh(sphG,st);beacon.scale.setScalar(0.8);beacon.position.y=6.4;g.add(beacon);
+    var mid=new THREE.Vector3(b.x*0.4,48,(b.z+TARGET.z)/2);
+    var curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(b.x,6.4,b.z),mid,TARGET);
+    var line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(36)),flowLineMat);scene.add(line);
+    var dm=new THREE.Mesh(sphG,flowDotMat);dm.scale.setScalar(0.7);scene.add(dm);
+    var vs=smiley(3);vs.position.set(0,9,0);g.add(vs);
+    var cg=new THREE.Group();cg.position.set(5.2,0,2.4);g.add(cg);
+    addBox(cg,stdMat(shopCols[(i+2)%5],0.8),0.9,1.4,0.6,0,0,0);var chd=new THREE.Mesh(sphG,skinMat);chd.scale.setScalar(0.42);chd.position.y=1.9;cg.add(chd);
+    var cs2=smiley(1.5);cs2.position.set(0,3.2,0);cg.add(cs2);cg.scale.setScalar(1.5);
+    vendors.push({g:g,st:st,checked:0,line:line,dot:dm,curve:curve,off:i*0.07,vs:vs,cs:cs2});
+  }else if(rand()<0.55){
+    var tier=rand()<0.35?2:(rand()<0.5?1:0),h=H[tier]*(0.9+rand()*0.25),w=6+rand()*2,d=6+rand()*2;
+    var m=new THREE.Mesh(boxG,bmats[tier][Math.floor(rand()*5)]);m.scale.set(w,h,d);m.position.set(b.x,h/2,b.z);scene.add(m);
+  }
+});
+
+/* ---------- riders ---------- */
+var riderMat=stdMat(0x2f6f9f,0.8);
+var bagMat=new THREE.MeshStandardMaterial({color:0xFF9F1C,roughness:0.6,emissive:0xFF9F1C,emissiveIntensity:0.2});
+var wheelG=new THREE.CylinderGeometry(0.34,0.34,0.1,12);
+function makeCourier(){
+  var g=new THREE.Group();
+  function add(geo,mat,sx,sy,sz,x,y,z,rz){var m=new THREE.Mesh(geo,mat);m.scale.set(sx,sy,sz);m.position.set(x,y,z);if(rz)m.rotation.z=rz;g.add(m);}
+  add(boxG,darkMat,0.2,0.22,1.1,0,0.55,0);
+  add(wheelG,darkMat,1,1,1,0,0.34,0.55,Math.PI/2);add(wheelG,darkMat,1,1,1,0,0.34,-0.55,Math.PI/2);
+  add(boxG,riderMat,0.34,0.6,0.3,0,1.05,-0.05);add(sphG,skinMat,0.2,0.2,0.2,0,1.52,0.05);add(boxG,bagMat,0.7,0.7,0.6,0,1.15,-0.45);
+  var sm=smiley(0.9);sm.position.set(0,2.3,0);g.add(sm);g.userData.sm=sm;
+  g.scale.setScalar(2.6);scene.add(g);return g;
+}
+var couriers=[];
+for(var ci=0;ci<44;ci++){couriers.push({g:makeCourier(),axis:rand()<0.5?'x':'z',line:(Math.floor(rand()*7)-3)*S,t:(rand()-0.5)*80,dir:rand()<0.5?1:-1,speed:7+rand()*5});}
+function placeC(c){
+  var lane=0.9*c.dir;
+  if(c.axis==='z'){c.g.position.set(c.line+lane,0,c.t);c.g.rotation.y=c.dir>0?0:Math.PI;}
+  else{c.g.position.set(c.t,0,c.line-lane);c.g.rotation.y=c.dir>0?Math.PI/2:-Math.PI/2;}
+}
+function stepC(c,dt){
+  var prev=c.t;c.t+=c.dir*c.speed*dt;
+  if(Math.abs(c.t)>43){c.dir*=-1;c.t=Math.sign(c.t)*43;}
+  var cross=Math.round(c.t/S)*S;
+  if(Math.abs(cross)<=3*S&&(prev-cross)*(c.t-cross)<0&&Math.random()<0.35){var old=c.line;c.line=cross;c.t=old;c.axis=c.axis==='x'?'z':'x';c.dir=Math.random()<0.5?1:-1;}
+  placeC(c);
+}
+couriers.forEach(placeC);
+
+/* ---------- boardroom on top of a tower ---------- */
+var tower=new THREE.Mesh(boxG,stdMat(0x9FB0B8,0.8));tower.scale.set(26,TOPY,22);tower.position.set(0,TOPY/2,TZ);scene.add(tower);
+var room=new THREE.Group();room.position.set(0,TOPY,TZ);scene.add(room);
+var floorM=stdMat(0xE7DFCF,0.9),wallM=stdMat(0xF2EEE4,0.95),woodM=stdMat(0xB98B5E,0.7),inkM=stdMat(0x2B3A46,0.7),greenM=stdMat(0x2FB36B,0.7),frameM=stdMat(0xBFC4C8,0.6);
+addBox(room,floorM,26,0.5,16,0,-0.5,0);addBox(room,wallM,26,10,0.4,0,0,-7.8);addBox(room,wallM,0.4,10,16,-13,0,0);addBox(room,wallM,0.4,10,16,13,0,0);
+function wrap(x,text,px,py,maxW,lh){var words=text.split(' '),line='',y=py;words.forEach(function(w){var t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){x.fillText(line,px,y);line=w;y+=lh;}else line=t;});if(line)x.fillText(line,px,y);}
+var BF='Figtree, Segoe UI, Arial, sans-serif';
+function texMissionBoard(){
+  var c=mkCanvas(1100,620),x=c.getContext('2d');
+  x.fillStyle='#FBFAF5';x.fillRect(0,0,1100,620);x.fillStyle='#F2A33A';x.fillRect(0,0,1100,84);
+  x.fillStyle='#10222B';x.font='800 38px '+BF;x.fillText('BOARD MEETING',36,56);x.textAlign='right';x.font='600 34px '+BF;x.fillText('December 2026',1064,56);x.textAlign='left';
+  x.fillStyle='#5B6B73';x.font='600 26px '+BF;x.fillText('MISSION',36,140);
+  x.fillStyle='#10222B';x.font='800 54px '+BF;wrap(x,'Open the next Nigerian city, from rider 1 to a city that runs itself.',36,205,1028,62);
+  x.fillStyle='#5B6B73';x.font='600 26px '+BF;x.fillText('NIGERIA TODAY',36,386);
+  [['2,400','riders'],['6,000+','partner stores'],['70%+','of footprint in Lagos']].forEach(function(b,i){var bx=36+i*350;x.fillStyle='#F0EEE4';x.fillRect(bx,408,330,150);x.fillStyle='#D97706';x.font='800 70px '+BF;x.fillText(b[0],bx+20,486);x.fillStyle='#10222B';x.font='500 28px '+BF;x.fillText(b[1],bx+20,534);});
+  x.fillStyle='#5B6B73';x.font='500 22px '+BF;x.fillText('Glovo, May 2025',36,596);
+  return new THREE.CanvasTexture(c);
+}
+function texBringBoard(){
+  var c=mkCanvas(1100,620),x=c.getContext('2d');
+  x.fillStyle='#FBFAF5';x.fillRect(0,0,1100,620);x.fillStyle='#2FB36B';x.fillRect(0,0,1100,84);
+  x.fillStyle='#10222B';x.font='800 38px '+BF;x.fillText('WHAT I BRING',36,56);
+  [['2,500+ MT','cocoa, co-led (2025)'],['2,000+ MT','cashew, co-led (2026)'],['+50%','Ondo volume, before close']].forEach(function(b,i){var by=118+i*166;x.fillStyle='#F0EEE4';x.fillRect(36,by,440,146);x.fillStyle='#D97706';x.font='800 62px '+BF;x.fillText(b[0],56,by+84);x.fillStyle='#10222B';x.font='500 26px '+BF;x.fillText(b[1],56,by+124);});
+  var rows=['Supplier and agent networks','Arrivals, funding, cycle time','Agreements and relationships','On the ground, checked reports','Dashboards and weekly reports','SQL, Excel, Power BI, Claude daily'];
+  x.font='600 31px '+BF;rows.forEach(function(t,i){x.fillStyle='#2FB36B';x.fillRect(520,138+i*76,20,20);x.fillStyle='#10222B';x.fillText(t,556,157+i*76);});
+  return new THREE.CanvasTexture(c);
+}
+var texA=texMissionBoard(),texB=texBringBoard(),boardState=0;
+var boardMat=new THREE.MeshBasicMaterial({map:texA});
+addBox(room,frameM,11.8,6.8,0.25,0,2.3,-7.5);
+var board=new THREE.Mesh(new THREE.PlaneGeometry(11.2,6.2),boardMat);board.position.set(0,5.7,-7.35);room.add(board);
+/* table and board members */
+addBox(room,woodM,5,0.3,11,0,2.6,2.5);addBox(room,woodM,0.3,2.6,9,-1.8,0,2.5);addBox(room,woodM,0.3,2.6,9,1.8,0,2.5);
+var suits=[0x4C7FB8,0xC9625A,0xE0B341,0x8A6BB8,0x4AA0A0,0xB86B8A,0x6C7A89,0x7A9E5B];
+var skin2=stdMat(0x8D5A3B,0.8),skin3=stdMat(0xC98B65,0.8);
+[-1,1].forEach(function(side,si){
+  [6.6,4.3,2.0,-0.3].forEach(function(z,zi){
+    var col=suits[si*4+zi],pm=stdMat(col,0.75),cx=side*3.5;
+    addBox(room,inkM,1.5,0.25,1.5,cx,1.4,z);addBox(room,inkM,0.25,1.9,1.5,side*4.3,1.4,z);
+    addBox(room,pm,0.8,1.5,1.1,cx+side*0.3,1.7,z);
+    var hd=new THREE.Mesh(sphG,(si+zi)%2?skin2:skin3);hd.scale.setScalar(0.48);hd.position.set(cx+side*0.3,3.6,z);room.add(hd);
+  });
+});
+/* me, presenting beside the board */
+var PX=7.6,PZ=-5.4;
+addBox(room,inkM,1.3,2.3,0.7,PX,0,PZ);addBox(room,greenM,1.6,2.5,0.9,PX,2.3,PZ);
+var ph=new THREE.Mesh(sphG,skin2);ph.scale.setScalar(0.62);ph.position.set(PX,5.5,PZ);room.add(ph);
+var arm=new THREE.Mesh(boxG,greenM);arm.scale.set(0.42,2.3,0.42);arm.position.set(PX-0.9,4.5,PZ);arm.rotation.z=1.15;room.add(arm);
+var ptr=new THREE.Mesh(cylG,frameM);ptr.scale.set(0.07,3,0.07);ptr.position.set(PX-2.9,5.2,PZ-1.0);room.add(ptr);
+room.updateMatrixWorld(true);ptr.lookAt(new THREE.Vector3(4.4,5.7,TZ-7.3).add(new THREE.Vector3(0,TOPY,0)));ptr.rotateX(Math.PI/2);
+var meLab=labelSprite('Me','#2FB36B');meLab.scale.set(5,1.25,1);meLab.position.set(PX,7.4,PZ);room.add(meLab);
+var roomLight=new THREE.PointLight(0xFFF2D6,0.9,80);roomLight.position.set(0,8,4);room.add(roomLight);
+
+/* ---------- Nigeria map and landmarks ---------- */
+var MAPX=420,KD=16;
+function geo(lon,lat){return new THREE.Vector3(MAPX+(lon-8.4)*KD,0,-(lat-9.2)*KD);}
+var ng=new THREE.Group();scene.add(ng);
+var landMat=stdMat(0xDDE5D6,1),glovoRingMat=new THREE.MeshBasicMaterial({color:0xFF9F1C}),candRingMat=new THREE.MeshBasicMaterial({color:0x0FA595}),meMat=new THREE.MeshBasicMaterial({color:0x2FB36B});
+var ngLinkMat=new THREE.LineBasicMaterial({color:0xFF9F1C}),ngDotMat=new THREE.MeshBasicMaterial({color:0xFF9F1C}),accentMat=new THREE.MeshBasicMaterial({color:0xFF9F1C});
+(function(){
+  var outline=[[2.7,6.4],[3.5,6.4],[4.6,6.3],[5.4,5.6],[6.2,4.5],[7.4,4.4],[8.5,4.6],[8.7,5.5],[9.7,6.5],[10.1,7.2],[11.2,6.8],[11.9,7.5],[12.2,8.4],[13.0,9.6],[13.7,10.8],[14.6,11.7],[14.2,13.0],[13.4,13.7],[12.2,13.2],[10.4,13.3],[9.0,12.9],[7.4,13.3],[5.6,13.8],[4.2,13.5],[3.6,11.8],[3.7,10.0],[3.0,9.2],[2.7,6.4]];
+  var shp=new THREE.Shape();outline.forEach(function(p,i){var v=geo(p[0],p[1]);if(i===0)shp.moveTo(v.x,-v.z);else shp.lineTo(v.x,-v.z);});
+  var land=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,{depth:1.4,bevelEnabled:false}),landMat);land.rotation.x=-Math.PI/2;land.position.y=-1.35;ng.add(land);
+})();
+var stoneM=stdMat(0xCDBBA2),whiteM=stdMat(0xF3F0E6),tealM=stdMat(0x1E9E8F,0.5),goldM=stdMat(0xD6AE3F,0.4),rockM=stdMat(0x8D8375,0.95),hillM=stdMat(0x9DBB8A,1),glassM=stdMat(0x8FB0C4,0.45);
+function bowerTower(){var g=new THREE.Group();var hill=new THREE.Mesh(coneG,hillM);hill.scale.set(8,3.5,8);hill.position.y=1.75;g.add(hill);addCyl(g,stoneM,1.7,15,0,3,0);addCyl(g,stoneM,2.2,1.2,0,18,0);for(var i=0;i<8;i++){var a=i/8*Math.PI*2;addBox(g,stoneM,0.8,1,0.8,Math.cos(a)*1.95,19.2,Math.sin(a)*1.95);}return g;}
+function ilorinMosque(){var g=new THREE.Group();addBox(g,whiteM,10,4,7,0,0,0);addDome(g,tealM,3.2,0.85,0,4,0);[[-5,-3.5],[5,-3.5],[-5,3.5],[5,3.5]].forEach(function(p){addCyl(g,whiteM,0.5,13,p[0],0,p[1]);addDome(g,tealM,0.8,1.1,p[0],13.4,p[1]);});return g;}
+function abujaLandmarks(){
+  var g=new THREE.Group();var rock=new THREE.Mesh(sphG,rockM);rock.scale.set(12,8,8);rock.position.set(-6,1,0);g.add(rock);
+  var r2=new THREE.Mesh(sphG,rockM);r2.scale.set(6,6,5);r2.position.set(-13,0,3);g.add(r2);
+  addBox(g,whiteM,7,3,7,10,0,3);addDome(g,goldM,3,0.9,10,3,3);
+  [[6.5,-0.5],[13.5,-0.5],[6.5,6.5],[13.5,6.5]].forEach(function(p){addCyl(g,whiteM,0.4,9,p[0],0,p[1]);addDome(g,goldM,0.7,1.1,p[0],9.3,p[1]);});return g;
+}
+function skyline(list,cap){var g=new THREE.Group();list.forEach(function(b,i){addBox(g,i%2?whiteM:glassM,b[2],b[3],b[2],b[0],0,b[1]);});if(cap)addBox(g,accentMat,3,1.2,3,cap[0],cap[2],cap[1]);return g;}
+var CITIES=[
+ {n:'Lagos',lon:3.38,lat:6.52,glovo:true,dx:-16,dy:24,build:function(){return skyline([[-4,0,6,14],[1,-4,6,20],[5,1,6,11],[-1,5,5,9],[6,-5,5,16]],[1,-4,20]);}},
+ {n:'Port Harcourt',lon:7.01,lat:4.82,glovo:true,dx:18,dy:16,build:function(){return skyline([[-3,0,5,8],[2,-2,5,12],[4,3,5,7]]);}},
+ {n:'Ibadan',lon:3.90,lat:7.38,glovo:true,dx:-16,dy:24,build:bowerTower},
+ {n:'Ilorin',lon:4.55,lat:8.50,dx:-17,dy:20,build:ilorinMosque},
+ {n:'Abuja',lon:7.49,lat:9.06,glovo:true,dx:0,dy:26,build:abujaLandmarks},
+ {n:'Kaduna',lon:7.44,lat:10.52,dx:0,dy:20,build:function(){return skyline([[-3,0,5,9],[2,-1,5,13],[4,3,4,7]]);}},
+ {n:'Kano',lon:8.52,lat:12.00,dx:0,dy:20,build:function(){return skyline([[-3,0,5,10],[2,-2,5,15],[4,3,4,8]]);}}
+];
+var CHAIN=['Ibadan','Ilorin','Kaduna','Kano'],cityObj={},ngArcs=[];
+var discMat=new THREE.MeshBasicMaterial({color:0x0FA595,transparent:true,opacity:0.5});
+function makeLab(name,bg){
+  var c=mkCanvas(380,80),x=c.getContext('2d'),tex=new THREE.CanvasTexture(c);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sp.scale.set(12,2.5,1);
+  return{sp:sp,set:function(t){x.fillStyle=bg;x.fillRect(0,0,380,80);x.fillStyle='#10222B';x.font='600 34px '+BF;x.textAlign='center';x.textBaseline='middle';x.fillText(t,190,42);tex.needsUpdate=true;}};
+}
+CITIES.forEach(function(c){
+  var v=geo(c.lon,c.lat),g=c.build();g.position.copy(v);g.scale.setScalar(0.9);ng.add(g);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(9,0.4,8,48),c.glovo?glovoRingMat:candRingMat);ring.rotation.x=Math.PI/2;ring.position.set(v.x,0.5,v.z);ng.add(ring);
+  var disc=null;if(!c.glovo){disc=new THREE.Mesh(new THREE.CircleGeometry(9,40),discMat);disc.rotation.x=-Math.PI/2;disc.position.set(v.x,0.45,v.z);disc.scale.setScalar(0.001);ng.add(disc);}
+  var lab=makeLab(c.n,c.glovo?'#FF9F1C':'#7FE3D4');lab.set(c.n+(c.glovo?' (Glovo)':''));lab.sp.position.set(v.x+c.dx,c.dy,v.z);ng.add(lab.sp);
+  cityObj[c.n]={v:v,g:g,ring:ring,disc:disc,lab:lab,pct:-1,glovo:!!c.glovo,name:c.n};
+});
+for(var li=1;li<CHAIN.length;li++){
+  (function(i){
+    var A=cityObj[CHAIN[i-1]].v,B=cityObj[CHAIN[i]].v,mid=A.clone().add(B).multiplyScalar(0.5);mid.y=18;
+    var curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(A.x,4,A.z),mid,new THREE.Vector3(B.x,4,B.z));
+    var line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(40)),ngLinkMat);ng.add(line);
+    var dm=new THREE.Mesh(sphG,ngDotMat);dm.scale.setScalar(0.9);ng.add(dm);ngArcs.push({curve:curve,dot:dm,line:line,idx:i,off:i*0.21});
+  })(li);
+}
+[[4.84,7.10],[4.73,7.63],[4.55,8.50],[8.30,11.75]].forEach(function(p){var v=geo(p[0],p[1]);var s2=new THREE.Mesh(sphG,meMat);s2.scale.setScalar(1.5);s2.position.set(v.x,2.4,v.z);ng.add(s2);addCyl(ng,meMat,0.12,2.2,v.x,0,v.z);});
+var meV=geo(5.2,6.4),meLabel=labelSprite("Where I've worked",'#2FB36B');meLabel.position.set(meV.x,10,meV.z);meLabel.scale.set(12,3,1);ng.add(meLabel);
+var abroad=geo(15.2,5.4),abLabel=labelSprite('Uganda, DRC \u203A','#2FB36B');abLabel.position.set(abroad.x,8,abroad.z);abLabel.scale.set(13,3.2,1);ng.add(abLabel);
+var ngName=labelSprite('NIGERIA','#EDEFF0');var nv=geo(10.2,11.6);ngName.position.set(nv.x,6,nv.z);ngName.scale.set(18,4.5,1);ng.add(ngName);
+
+/* ---------- palette ---------- */
+var colsDirty=true,lit=0.5;
+function applyPal(){
+  var dk=isDark();pal=dk?PAL.dusk:PAL.day;
+  scene.background=new THREE.Color(pal.bg);scene.fog=new THREE.Fog(pal.bg,90,260);
+  groundMat.color.setHex(pal.ground);roadMat.color.setHex(pal.road);landMat.color.setHex(pal.land);
+  hemi.color.setHex(pal.hemiSky);hemi.groundColor.setHex(pal.hemiGround);hemi.intensity=pal.hemi;sun.color.setHex(pal.sun);sun.intensity=pal.sunI;
+  roomLight.intensity=pal.room;
+  greyC.setHex(pal.grey);palCols=pal.b.map(function(h){return new THREE.Color(h);});
+  [accentMat,glovoRingMat,ngLinkMat,ngDotMat,flowLineMat,flowDotMat,bagMat].forEach(function(m){m.color.setHex(pal.accent);});
+  bagMat.emissive.setHex(pal.accent);candRingMat.color.setHex(pal.teal);
+  vendors.forEach(function(v){v.checked=0;});colsDirty=true;
+}
+applyPal();
+if(mqDark.addEventListener)mqDark.addEventListener('change',applyPal);else mqDark.addListener(applyPal);
+new MutationObserver(applyPal).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- story: one table of values per chapter ---------- */
+var RIDERS=[6,40,1,4,16,40,40,40,40];
+var LIT=[0.5,1,0.15,0.4,0.7,1,1,1,1];
+var VVIS=[3,14,3,7,11,14,14,14,14];
+var VVER=[0,14,1,4,9,14,14,14,14];
+var RSAT=[0,0,0,0,76,88,88,88,88];
+var CSAT=[0,0,0,0,70,86,86,86,86];
+var K=[
+ {p:[0,46.4,TZ+19.5],l:[0,45.2,TZ-6]},
+ {p:[0,30,64],l:[0,2,0]},
+ 'follow',
+ {p:[-28,17,36],l:[0,2,0]},
+ {p:[30,22,32],l:[0,2,0]},
+ {p:[38,36,58],l:[0,16,-24]},
+ {p:[440,150,140],l:[440,0,24]},
+ {p:[436,135,128],l:[436,0,26]},
+ {p:[0,46.4,TZ+19.5],l:[0,45.2,TZ-6]}
+];
+function getK(i){
+  var k=K[Math.min(i,K.length-1)];
+  if(k==='follow'){var c=couriers[0].g.position;return{p:[c.x+7,6,c.z+10],l:[c.x,1.4,c.z]};}
+  return k;
+}
+function ss(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);}
+function lerp(a,b,f){return a+(b-a)*f;}
+function tab(a,pos){var i=Math.min(Math.floor(pos),a.length-2);return lerp(a[i],a[i+1],ss(pos-i));}
+var tp=new THREE.Vector3(),tl=new THREE.Vector3(),look=new THREE.Vector3(0,45,TZ),firstFrame=true,pCur=new THREE.Vector3(),fwd=new THREE.Vector3(),rgt=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+
+function update(dt,time){
+  var pos=chapterPos();markDot(pos);
+  /* riders */
+  var active=Math.round(tab(RIDERS,pos));
+  for(var i=0;i<couriers.length;i++){var c=couriers[i];var on=i<active;c.g.visible=on;if(on&&!reduce&&dt>0)stepC(c,dt);}
+  /* camera */
+  var ci2=Math.min(Math.floor(pos),K.length-2),f=ss(pos-ci2),a=getK(ci2),b=getK(ci2+1);
+  tp.set(lerp(a.p[0],b.p[0],f),lerp(a.p[1],b.p[1],f),lerp(a.p[2],b.p[2],f));
+  tl.set(lerp(a.l[0],b.l[0],f),lerp(a.l[1],b.l[1],f),lerp(a.l[2],b.l[2],f));
+  if(!reduce)tp.x+=Math.sin(time*0.15)*(pos<0.6||pos>6.6?0.5:0.0);
+  var si=Math.min(Math.floor(pos),SIDES.length-2),side=innerWidth<=720?0:lerp(SIDES[si],SIDES[si+1],ss(pos-si));
+  fwd.subVectors(tl,tp);var dist=fwd.length();fwd.normalize();rgt.crossVectors(fwd,UP).normalize();
+  var half=dist*Math.tan(camera.fov*Math.PI/360)*camera.aspect,sh=side*half*0.34;
+  tp.addScaledVector(rgt,sh);tl.addScaledVector(rgt,sh);
+  if(innerWidth<=720){var upv=rgt.clone().cross(fwd).normalize();var hh=dist*Math.tan(camera.fov*Math.PI/360)*0.3;tp.addScaledVector(upv,-hh);tl.addScaledVector(upv,-hh);}
+  var kf=(firstFrame||reduce)?1:1-Math.exp(-dt*3.2);
+  camera.position.lerp(tp,kf);look.lerp(tl,kf);camera.lookAt(look);firstFrame=false;
+  /* city colour */
+  var litT=tab(LIT,pos),nl=reduce?litT:lit+(litT-lit)*Math.min(1,dt*2.5);
+  if(Math.abs(nl-lit)>0.002||colsDirty){
+    lit=nl;
+    for(var t=0;t<bmats.length;t++)for(var c2=0;c2<5;c2++){var m=bmats[t][c2];m.color.copy(greyC).lerp(palCols[c2],lit);m.emissiveIntensity=pal.win*lit;}
+    colsDirty=false;
+  }
+  /* vendors: appear, turn green when verified, send information up to the boardroom */
+  var vis=Math.round(tab(VVIS,pos)),ver=Math.round(tab(VVER,pos));
+  var wflow=ss((pos-2.2)/0.8)*(1-ss((pos-5.2)/0.6));
+  flowLineMat.opacity=0.4*wflow;flowDotMat.opacity=wflow;
+  for(var n=0;n<vendors.length;n++){
+    var v=vendors[n],on2=n<vis;v.g.visible=on2;
+    var target=n<ver?1:0;v.checked=reduce?target:v.checked+(target-v.checked)*Math.min(1,dt*4);
+    v.st.color.setHex(pal.accent);tmpC.setHex(pal.teal);v.st.color.lerp(tmpC,v.checked);
+    var showFlow=on2&&v.checked>0.5&&wflow>0.02;v.line.visible=showFlow;v.dot.visible=showFlow;
+    if(showFlow){v.curve.getPoint(((time*0.3+v.off)%1+1)%1,pCur);v.dot.position.copy(pCur);}
+  }
+  var happy=pos>3.6&&pos<6.4;
+  for(var q=0;q<couriers.length;q++){couriers[q].g.userData.sm.visible=happy&&q<active&&q<14;}
+  for(var w=0;w<vendors.length;w++){var vv=vendors[w];vv.vs.visible=happy&&vv.g.visible&&vv.checked>0.5;vv.cs.visible=happy&&vv.g.visible;}
+  setHud(pos>0.8&&pos<5.5,active,ver,vis,pos<3.4?-1:Math.round(tab(RSAT,pos)),pos<3.4?-1:Math.round(tab(CSAT,pos)));
+  /* boardroom board and map */
+  var want=pos>7.6?1:0;if(want!==boardState){boardState=want;boardMat.map=want?texB:texA;boardMat.needsUpdate=true;}
+  var showNg=pos>5.3&&pos<8.3;ng.visible=showNg;
+  if(showNg){
+    var tt=Math.min(1,Math.max(0,(pos-5.55)/1.3))*(CHAIN.length-1);
+    for(var ci3=0;ci3<CHAIN.length;ci3++){
+      var o=cityObj[CHAIN[ci3]],pr=ci3===0?1:Math.min(1,Math.max(0,tt-(ci3-1)));
+      if(ci3>0){o.g.visible=pr>0;o.g.scale.setScalar(0.9*(0.5+0.5*ss(pr*2)));o.disc.scale.setScalar(Math.max(0.001,pr));o.lab.sp.visible=pr>0;
+        var pc=Math.round(pr*100);if(pc!==o.pct){o.pct=pc;o.lab.set(o.name+' '+pc+'%');}}
+    }
+    for(var ag=0;ag<ngArcs.length;ag++){var na=ngArcs[ag],pv=Math.min(1,Math.max(0,tt-(na.idx-1)));na.line.visible=pv>0;na.dot.visible=pv>0&&pv<1;
+      if(na.dot.visible){na.curve.getPoint(((time*0.5+na.off)%1+1)%1,pCur);na.dot.position.copy(pCur);}}
+  }
+}
+
+function resize(){var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=(w/h<0.8)?66:44;camera.updateProjectionMatrix();}
+addEventListener('resize',function(){resize();measure();if(reduce)drawOnce();});
+resize();
+var last=performance.now();
+function loop(now){var dt=Math.min(0.05,(now-last)/1000);last=now;if(!document.hidden){update(dt,now/1000);renderer.render(scene,camera);}requestAnimationFrame(loop);}
+var pending=false;
+function drawOnce(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;update(0,0);renderer.render(scene,camera);});}
+if(reduce){addEventListener('scroll',drawOnce,{passive:true});drawOnce();}else{requestAnimationFrame(loop);}
+})();
+</script>
+
+<script>
+(function(root,f){if(typeof module==='object'&&module.exports)module.exports=f();else root.CORE=f();})(this,function(){
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var CITIES=[
+ {n:'Ilorin',launch:1,base:3700,tau:7,dm0:50,dm1:37,cap:120,col:'#F08A00'},
+ {n:'Kaduna',launch:7,base:4400,tau:8,dm0:53,dm1:38,cap:150,col:'#0FA595'},
+ {n:'Kano',launch:13,base:5500,tau:9,dm0:56,dm1:40,cap:210,col:'#6B7CFF'}];
+var WEEKS=26;
+var A={aov:8500,comm:18,fee:900,support:250,target:35};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function build(){
+  var R=rng(2026),rows=[];
+  CITIES.forEach(function(c,ci){
+    for(var w=c.launch;w<=WEEKS;w++){
+      var k=w-c.launch+1,ramp=1-Math.exp(-k/c.tau);
+      var orders=Math.round(Math.max(240,c.base*ramp*(0.96+0.08*R())*(1+0.02*Math.sin(w*1.3+ci))));
+      var dm=c.dm1+(c.dm0-c.dm1)*Math.exp(-k/9)+(R()-.5)*1.6;
+      var opr=55+25*ramp+(R()-.5)*3,riders=Math.max(6,Math.round(orders/opr));
+      var stores=Math.round(30+(c.cap-30)*ramp);
+      var pay=1100+Math.round((R()-.5)*30),inc=Math.round(400+450*Math.exp(-k/8)+(R()-.5)*30);
+      var rating=clamp(5-0.032*(dm-25)+(R()-.5)*0.05,3.8,4.9);
+      var reorder=clamp(38+(rating-4.1)*20+(R()-.5)*1.2,25,60);
+      rows.push({city:c.n,w:w,k:k,orders:orders,dm:dm,riders:riders,stores:stores,pay:pay,inc:inc,rating:rating,reorder:reorder});
+    }
+  });
+  return rows;
+}
+var ROWS=build();
+function contrib(r,a){a=a||A;return a.aov*a.comm/100+a.fee-r.pay-r.inc-a.support;}
+/* weekday x hour share (Mon..Sun, 10:00..22:00) */
+function heat(){
+  var H=[];for(var d=0;d<7;d++){var row=[],t=0,we=d>=5;
+    for(var h=10;h<=22;h++){var v=0.15+1.0*Math.exp(-Math.pow(h-13,2)/3.2)+(we?1.15:0.95)*Math.exp(-Math.pow(h-(we?20:19),2)/3.6)+(we&&h>=15&&h<=17?0.35:0);row.push(v);t+=v;}
+    H.push({d:d,v:row,t:t});}
+  var tot=H.reduce(function(a,r){return a+r.t*(r.d>=5?1.25:1);},0);
+  return H.map(function(r){var m=r.d>=5?1.25:1;return r.v.map(function(v){return v/tot*m;});});
+}
+/* value model: one city, one initiative */
+var DEF={orders:4120,aov:8500,comm:18,fee:900,rider:1550,support:250,mins:3,perMin:20,route:'delay',sens:2.0,reorderShare:40,rtPer:1.0,oneoff:400000,weekly:50000,weeks:26};
+function model(p){
+  p=Object.assign({},DEF,p||{});
+  var cpo=p.aov*p.comm/100+p.fee-p.rider-p.support;
+  var base=p.orders*cpo;
+  var timeSave=p.orders*p.mins*p.perMin;
+  var ratingGain=p.mins*0.032;
+  var lift; /* relative lift in orders from reorders */
+  if(p.route==='delay')lift=p.mins*p.sens/100*p.reorderShare/100;
+  else lift=ratingGain/0.1*p.rtPer/100*p.reorderShare/100;
+  var extraOrders=p.orders*lift,extra=extraOrders*cpo;
+  var benefit=timeSave+extra,net=benefit-p.weekly;
+  var cost=p.oneoff+p.weekly*p.weeks;
+  var gain=benefit*p.weeks;
+  var roi=cost>0?(gain-cost)/cost*100:0;
+  var payback=net>0?p.oneoff/net:Infinity;
+  return {p:p,cpo:cpo,base:base,timeSave:timeSave,ratingGain:ratingGain,lift:lift,extraOrders:extraOrders,extra:extra,benefit:benefit,net:net,cost:cost,gain:gain,roi:roi,payback:payback,after:base+benefit-p.weekly};
+}
+return {CITIES:CITIES,WEEKS:WEEKS,A:A,ROWS:ROWS,contrib:contrib,heat:heat,model:model,DEF:DEF,clamp:clamp};
+});
+
+(function(root,f){var C=(typeof module==='object'&&module.exports)?require('./core.js'):root.CORE;var o=f(C);if(typeof module==='object'&&module.exports)module.exports=o;else root.DECK=o;})(this,function(C){
+var REFS=[
+ ['TheCable, 28 May 2025. Glovo hosts Future of Commerce 2025 summit in Lagos (about 2,400 riders, 6,000+ shops and restaurants, 11 cities, Lagos over 70% of national footprint, quick-commerce GMV up 76% in 2024).','https://www.thecable.ng/glovo-hosts-future-of-commerce-2025-summit-in-lagos-spotlights-platforms-n71bn-impact-in-nigerian-businesses/'],
+ ['TechCabal, 24 Apr 2026. Glovo says Nigeria is its fastest-growing market after expansion push (over ₦37bn invested, 38 million items, four cities, 35% of merchant sales growth from product and tech, FRSC safety feature with 60% rider adoption, more locations planned for 2026).','https://techcabal.com/2026/04/24/glovo-names-nigeria-fastest-growing-market/'],
+ ['TechCabal, 10 May 2025. Glovo bets on Nigeria (interview with William Benthall: every 10-minute delay cuts reorders by 20%, Lagos delivery time around one hour, hyper-local strategy). The 20% figure is a reported claim, not a published study.','https://techcabal.com/2025/05/10/glovo-bets-on-nigeria/'],
+ ['Uber, 16 Jul 2026, SEC exhibit 99.1. Offer for Delivery Hero at €41.50 per share (about $14.8bn); Glovo Nigeria is among the markets Uber keeps.','https://www.sec.gov/Archives/edgar/data/1543151/000155278126000382/e26302_ex99-1.htm'],
+ ['Uber, 27 Nov 2026. Uber secures about 87% of Delivery Hero shares; closing expected in the second half of 2027.','https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Secures-Approximately-87-of-Delivery-Hero-Shares-Following-End-of-Additional-Acceptance-Period/default.aspx'],
+ ['"Expansion Associate Nigeria" posting, 4 Dec 2026 (mirror on freehire.me; I read the live posting before applying).','https://freehire.me/jobs/expansion-associate-nigeria-delivery-hero-loe2vvhx'],
+ ['TheRadar, 5 Dec 2026. Chowdeck and Glovo riders must be 18 with ID and a vehicle (requirements, sessions opening each Thursday, quests, insurance).','https://theradar.ng/tech/chowdeck-and-glovo-riders-must-be-18-with-id-and-a-vehicle-and-neither-lists-a-fixed-pay-rate'],
+ ['Seedstars interview on Glovo\'s city-launch model (small launch team, two to three months per city).','https://seedstarsinternationalvc.substack.com/p/scaling-across-emerging-markets-hard'],
+ ['BusinessDay, March 2022. Glovo launched in Nigeria (Lagos) in July 2021.','https://businessday.ng/financial-inclusion/article/glovos-services-are-geared-towards-nigerias-financial-inclusion-strategy/'],
+ ['TheCable, Sept 2022. Glovo marks one year in Nigeria (Lagos, Abuja and Ibadan).','https://www.thecable.ng/glovo-marks-one-year-anniversary-in-nigeria-affirms-commitment-to-the-growth-countrys-quick-commerce-sector/'],
+ ['Espinews, Sept 2024. Glovo Nigeria announces expansion to Port Harcourt.','https://www.espinews.com.ng/glovo-nigeria-announces-expansion-to-port-harcourt/'],
+ ['Rest of World, 2024. Glovo rider insurance protest in Lagos and the later onboarding of a local insurer.','https://restofworld.org/2024/glovo-insurance-policy/'],
+ ['Financial Watch, 2 Dec 2026. Chowdeck raises $21m Series B.','https://financialwatchngr.com/2026/12/02/nigeria-chowdeck-raises-21-million-series-b-funding/'],
+ ['Glassdoor. Glovo City Launcher interview question on raising a rider\'s deliveries per hour from 1.5.','https://www.glassdoor.com/Interview/city-launcher-interview-questions-SRCH_KO0,13.htm'],
+ ['Hallmark News. Glovo works with chains such as Chicken Republic as anchor partners.','https://hallmarknews.com/delivery-app-glovo-storms-nigerias-logistics-home-delivery-service/'],
+ ['My own model. Every number in the dashboard, SQL lab, calculators and the city scores is a sample or my assumption, not Glovo data.','']
+];
+var m=C.model();
+function n(v,d){return v.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});}
+var CIT=[['Ilorin',[3,3,4,5]],['Kaduna',[4,3,3,2]],['Kano',[5,3,4,1]]].map(function(c){return [c[0],c[1],c[1].reduce(function(a,b){return a+b;},0)/4];}).sort(function(a,b){return b[2]-a[2];});
+var SLIDES=[
+ {t:'title',k:'Expansion Associate · Glovo Nigeria',title:'Opening the next Nigerian city',sub:'A working plan built on public facts and clearly labelled assumptions',who:'Najimdeen Yoonus · December 2026',
+  say:"This is how I would open the next Nigerian city: learn it on the ground, measure it every week, and turn the numbers into naira.",
+  notes:['Purpose. This deck shows how I would learn, measure and grow an expansion city. It is also a sample of how I present: one idea per slide, numbers with sources, and assumptions labelled.','How to read it. Real facts carry a small number that points to the source list at the bottom of the portfolio. Anything I modelled myself is marked as an assumption.','Where I am coming from. I run a buying unit in Nigeria, so my evidence is field operations, supplier networks, cost control and reporting. I have not run a delivery fleet, and I will not pretend otherwise.']},
+ {t:'stats',k:'Context',title:'Where Glovo Nigeria stands',stats:[['4','metro areas: Lagos, Abuja, Ibadan, Port Harcourt'],['₦37bn+','invested in Nigeria (April 2026)'],['38m','items delivered in the past year'],['35%','of merchant sales growth from product and tech']],foot:'Entered Nigeria in 2021. Named its fastest-growing market in 2025.',src:[2,9],
+  say:"Glovo entered Nigeria in 2021 and named it its fastest-growing market in 2025, with four metro areas and over thirty-seven billion naira invested.",
+  notes:['Timeline. Lagos launched in July 2021 [9]. Abuja and Ibadan were live by September 2022 [10]. Port Harcourt followed in September 2024 [11].','Scale. In May 2025 Glovo reported about 2,400 riders across Nigeria and over 6,000 shops and restaurants that had fulfilled orders over the years, with Lagos over 70% of the national footprint [1]. In April 2026 it reported over ₦37bn invested, 38 million items in the past year, and product and technology changes behind 35% of merchant sales growth [2].','A wording point I am careful about. Glovo counts 11 cities in its own release [1]. TechCabal corrected that to four metro areas [2]. My reading is that the 11 are delivery zones inside the four metros, but that is my inference, so I say "four metro areas".']},
+ {t:'cards',k:'Context',title:'Why the timing fits',cards:[['Growth','Fastest-growing market in 2025. Glovo says it will open more locations in 2026 in underserved areas, without naming them.'],['Rivals are moving','Chowdeck raised a $21m Series B on 1 December 2026. Speed of execution matters.'],['Ownership','Uber has offered about $14.8bn for Delivery Hero and keeps Glovo Nigeria. Closing is expected in the second half of 2027.']],src:[2,4,5,13],
+  say:"Growth is planned, a rival has just raised money, and ownership is changing. That favours people who run the weekly numbers well.",
+  notes:['What it means for the role. The posting says Glovo is growing beyond Lagos and that expansion cities must become as reliable and efficient as core cities [6]. That is consistent with the unnamed 2026 locations [2].','Competition. Chowdeck is the main rival and has fresh funding [13]. In a race, a new city that is slow or costly to run loses ground quickly.','Ownership. The Uber offer is not closed [4][5]. I cannot control that, so I would focus on what I can control: the four weekly numbers and a playbook that survives any reorganisation.']},
+ {t:'table',k:'The job',title:'The job in four numbers',head:['Number','Why it matters','What I ask when it moves'],rows:[['Orders','Demand and reach','New users, reorders, or one promotion?'],['Delivery time','Customer experience and reorders','Restaurant wait, distance, or too few riders?'],['Rider supply','Can we serve peak hours?','Right riders at the right hours: slots, acquisition, incentives?'],['Cost per order','Can the city grow profitably?','Rider pay, distance, waiting or no-shows: which lever, in naira?']],src:[6],
+  say:"The posting names four numbers: orders, delivery time, rider supply and cost per order. For each, I decide what I would ask when it moves.",
+  notes:['Source. These four are named in the posting as the weekly performance of every expansion city [6].','How I use the table. A number moving is not a finding. The question underneath is. For delivery time I split the wait into restaurant wait, rider travel and rider shortage, because each has a different owner and a different fix.','Sized in naira. The posting asks for the biggest cost and quality levers to be sized in naira before acting [6]. The Value and ROI tab does this for one lever.']},
+ {t:'steps',k:'Playbook',title:'My city playbook',steps:[['Day 1','One rider','A few verified vendors and my first rider. Signed agreements, one ID per rider. I walk the street myself.'],['Week 2','Clean data','Vendor pins in the right place, real prep times, duplicates caught early.'],['Month 3','A fair plan','Shifts and incentives sized in naira. A daily line to riders and vendors.'],['Month 12-18','Runs itself','A playbook, a trained local team, a weekly dashboard.']],src:[6,8],
+  say:"Four stages, each with a gate. I do not move on until the city is stable.",
+  notes:['Why gates. Glovo\'s own launch model used small teams spending two to three months in a city before moving on [8]. The posting describes 12 to 18 months to a healthy, self-running city [6]. My gates make "ready" concrete: all vendors verified, delivery time on target for four weeks, rider churn steady, cost per order falling.','What is mine and what is not. The stages are my plan, built from the posting and Glovo\'s public launch model. They are not a Glovo document.']},
+ {t:'cards',k:'Supply',title:'Supply I can trust',cards:[['Vendors','Register, verify, sign a clear agreement, and pin the store in the right place before the first order.'],['Riders','Age 18+, valid ID, and for motorbike or car a licence and vehicle insurance. One ID per rider. Platform accident cover does not replace their own vehicle insurance.'],['Safety','Glovo launched a road-safety feature with the FRSC in March 2026, with 60% rider adoption. I would push adoption in every new city.']],src:[7,2,12],
+  say:"Nothing runs on trust alone. Vendors and riders are verified first, and rider safety is a launch requirement, not an afterthought.",
+  notes:['Requirements. Glovo\'s Nigerian rider pages list age, ID, smartphone, vehicle, and licence plus insurance for motorbike and car riders. Riders still need their own vehicle insurance [7].','Why safety is in the launch plan. In May 2024 over 100 riders protested in Lagos about unpaid insurance claims, and Glovo then onboarded a local insurer [12]. The 2026 FRSC feature shows the platform now treats safety as a product priority [2]. A new city that ignores this inherits the same risk.']},
+ {t:'cards',k:'Riders',title:'Riders: fair, clear, retained',cards:[['Slots','Riders book sessions from a list that opens each Thursday, up to 12 hours a day. Forecasting hourly demand decides how many slots to open.'],['Incentives','Pay varies by order and can include promotions, quests and tips. I size an incentive in naira before spending, and test it on retention.'],['Utilisation','Deliveries per rider hour drives cost per order. A classic case: a rider averages 1.5 deliveries an hour. How do you raise it?']],src:[7,14],
+  say:"Rider supply is slots, incentives and utilisation. The cheapest order is the one a rider can deliver without waiting.",
+  notes:['The arithmetic. Cost per order from rider time is hourly pay divided by deliveries per hour. At an assumed ₦1,800 an hour, 1.5 deliveries an hour is ₦1,200 an order. At 2.0 it is ₦900. On 4,000 orders a week that is ₦1.2m a week. The Value and ROI tab has this calculator.','Caution. ₦1,800 an hour is my assumption. I would take the real figure from rider pay and shift data. Glovo does not publish a fixed pay rate [7].']},
+ {t:'cards',k:'Partners',title:'Partners: speed and accuracy',cards:[['Prep time and pins','Restaurant waiting is a major driver of delivery time. I time real prep, retrain partners, and fix wrong map pins.'],['Anchors and locals','Chains such as Chicken Republic anchor a new city. Local restaurants and neighbourhood stores give it character.'],['Why speed pays','TechCabal reports Glovo saying every 10 minutes of delay cuts reorders by 20%. Average Lagos delivery was reported as around one hour in 2025.']],src:[3,15],
+  say:"Speed and accuracy at the partner decide delivery time. The reported link from delay to reorders is why that matters in naira.",
+  notes:['Treat the 20% carefully. It is a quoted claim from an interview, not a published study, and it is not stated to be Nigeria-specific [3]. In my calculator I use it as an upper bound and show a range from 0.5% to 2% a minute.','Local approach. Glovo describes a hyper-local strategy built on local food and store preferences, with sales teams onboarding restaurants [3].']},
+ {t:'chain',k:'Value',title:'From minutes to naira',chain:[['Time','Save '+C.DEF.mins+' min per order'],['Satisfaction','Rating up about '+m.ratingGain.toFixed(2)+' (illustrative)'],['Reorders','About '+n(m.extraOrders)+' extra orders a week'],['Value','₦'+n(m.benefit)+' benefit a week'],['ROI','+'+n(m.roi)+'% over '+C.DEF.weeks+' weeks']],ex:'Assumptions: '+n(C.DEF.orders)+' orders a week, ₦'+n(C.DEF.aov)+' basket, '+C.DEF.comm+'% commission, ₦'+n(C.DEF.rider)+' rider cost, ₦'+n(C.DEF.oneoff)+' one-off and ₦'+n(C.DEF.weekly)+' weekly cost for the fix.',src:[3,16],
+  say:"A small time saving turns into rider cost saved, happier customers, more reorders and a measurable return. I show the chain, then test every link on real data.",
+  notes:['The chain. Minutes saved cut rider waiting cost. Faster deliveries lift ratings. Higher ratings and shorter delays raise reorders. Extra orders earn contribution. Subtract the cost of the fix and you have an ROI.','The numbers on this slide. They come from my calculator with default inputs. Time saved is worth ₦'+n(m.timeSave)+' a week, extra reorders ₦'+n(m.extra)+' a week, so ₦'+n(m.benefit)+' a week before the ₦'+n(C.DEF.weekly)+' running cost. Payback on the one-off cost is about '+n(m.payback,1)+' weeks.','What I would check first. The reorder link is the weakest step. I would measure it from the ratings and orders tables before trusting the ROI. The sensitivity table in the calculator shows how much the answer depends on it.']},
+ {t:'cards',k:'Tools',title:'The weekly dashboard',cards:[['Slicers','City, period and metric, with compare against the prior period.'],['KPI cards','Orders, delivery time, riders, cost per order, rating and contribution, each with change and a trend line.'],['Visuals','Trend with target line, delivery time by city, hour-by-day heat map, where each order\'s revenue goes, and a colour-coded city table. Click a card or bar to filter everything.']],foot:'Open the Dashboard tab to try it. Sample data.',src:[16],
+  say:"This is the page a city team would open every Monday. It answers what changed, where and by how much.",
+  notes:['Design choice. One screen, six numbers, one trend, and a table that turns green, amber or red against a target. City teams use dashboards that are fast to read.','Honest scope. It is built in HTML with sample data to show how I think. In practice I would build the same layout in Power BI on the real tables, and agree the target values with the Head of Operations.']},
+ {t:'cards',k:'Tools',title:'SQL and AI in daily work',cards:[['SQL','Weekly scorecard with GROUP BY and DATE_TRUNC. Week-on-week change with LAG. Speed against rating with JOIN and CASE. The SQL lab explains every function.'],['Excel, Sheets, Power BI','Models, forecasts and dashboards. I cut manual reporting by over 70% at ofi with Excel, Power Query and VBA.'],['AI every day','Claude cleans data, drafts summaries and weekly emails. I check totals and sample rows before anything goes out.']],src:[16],
+  say:"SQL for the numbers, Excel and Power BI for the views, and AI for speed. I always check the output before it leaves my desk.",
+  notes:['SQL, stated plainly. The posting lists SQL and Excel or Sheets as must-haves [6]. I work comfortably with these queries and I am still building depth, so I use the lab to show I understand each function rather than claiming expert level.','AI fluency. The posting also lists AI tools in daily work as a must [6]. My rule is that AI drafts and I verify: totals reconcile, sample rows match, and the story fits the field reality.']},
+ {t:'table',k:'Risk',title:'Risks and controls',head:['Risk','How I would control it'],rows:[['Slow or inaccurate vendors','Time real prep, retrain, fix pins, track prep time weekly'],['Riders leave when incentives end','Test incentives on retention before scaling them'],['Dirty or duplicate data','Clean-up checks in week 2, and a review flag for rows a person must decide'],['Opening the next city too early','Gates: vendors verified, delivery time on target for four weeks, churn steady'],['Ownership change at group level','Own what I control: the four weekly numbers and a written playbook']],src:[4,5,16],
+  say:"Each risk has a control I can run weekly. The one outside my control, group ownership, is handled by keeping the playbook written down.",
+  notes:['Why list risks. A good expansion plan says where it can fail. These are the five I would watch, in order of how fast they can hurt a new city.','Source for the last one. The Uber offer for Delivery Hero is not closed and is expected to complete in the second half of 2027 [4][5].']},
+ {t:'table',k:'Next city',title:'Choosing the next city',head:['City','Demand','Partners','Riders','Reach from Ibadan','Score'],rows:CIT.map(function(c){return [c[0]].concat(c[1].map(String)).concat([n(c[2],1)]);}),foot:'My first-pass judgment with equal weights, not data. Real scoring needs Glovo data.',src:[16],
+  say:"My chain runs from Ibadan to Ilorin, Kaduna and Kano. It is a sketch, scored on my own judgment, to be replaced by real data.",
+  notes:['Important. Glovo has said it will expand in 2026 but has not named locations [2]. This is my own sketch, not a Glovo plan.','How the scoring works. Four factors scored 1 to 5, equal weights here. The Playbook tab lets you move the weights and watch the ranking change.','What I would request. Orders by area, the vendor pipeline, rider applications and search demand from the app.']},
+ {t:'steps',k:'Start',title:'My first 90 days',steps:[['Days 1-30','Learn','City numbers, tools and partners. Ride along, visit vendors, learn how the weekly report is built.'],['Days 31-60','Fix one thing','Pick one lever with my manager, size it in naira, test it, report the result either way.'],['Days 61-90','Propose','A next-city case: scoring, risks, gates and a plan the city team has read.'],['Week 1 asks','What I need','Data access, the KPI definitions, a city buddy, a weekly feedback slot.']],src:[6],
+  say:"Learn, fix one thing, then propose. And I would ask for data access and a weekly feedback slot on day one.",
+  notes:['Fit with the posting. The posting asks for real time in the cities and clear reporting to the Head of Operations and HQ [6]. The plan builds both habits early: ride-alongs in the first month and a written weekly report from week one.','Feedback. I ask for a fixed weekly slot, bring questions to it, and show what I changed the week after.']},
+ {t:'close',k:'Thank you',title:'Thank you',lines:['Najimdeen Yoonus','@@EMAIL@@','linkedin.com/in/najimdeen-yoonus'],foot:'Sources are numbered and listed at the bottom of the portfolio.',src:[],
+  say:"Thank you for your time. I would like the chance to show this on a real city.",
+  notes:['Close. Everything on these slides can be checked: the real facts against the numbered sources, the modelled numbers against the assumptions I list.','Ask. I would like the chance to run these numbers on a real expansion city.']}
+];
+return {REFS:REFS,SLIDES:SLIDES};
+});
+
+/* ===== voice engine shared by the tour and the deck ===== */
+window.VOX=(function(){
+  var synth=window.speechSynthesis,ok=!!synth&&typeof SpeechSynthesisUtterance!=='undefined',voice=null,token=0,keep=null,wd=null,mx=null,fb=null,V={ok:ok,broken:false,muted:false,onstate:null};
+  function pick(){if(!ok)return;var vs=synth.getVoices();if(!vs.length)return;
+    voice=vs.filter(function(v){return /en-NG/i.test(v.lang);})[0]||vs.filter(function(v){return /en-(GB|ZA|IE|AU)/i.test(v.lang)&&v.localService;})[0]||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;}
+  if(ok){pick();if(synth.addEventListener)synth.addEventListener('voiceschanged',pick);else synth.onvoiceschanged=pick;}
+  function st(s){if(V.onstate)V.onstate(s);}
+  function clear(){clearTimeout(wd);clearTimeout(mx);clearTimeout(fb);}
+  V.stop=function(){token++;clear();if(ok){try{synth.cancel();}catch(e){}}};
+  V.say=function(text,done){
+    V.stop();var id=token,words=text.split(/\s+/).length,finished=false;
+    function fin(){if(finished||id!==token)return;finished=true;clear();if(done)done();}
+    function captionsOnly(why){st(why||'silent');clearTimeout(fb);fb=setTimeout(fin,words*330+1400);}
+    if(!ok||V.muted||V.broken){captionsOnly(V.muted?'muted':'silent');return;}
+    setTimeout(function(){
+      if(id!==token)return;
+      var u=new SpeechSynthesisUtterance(text);keep=u;u.rate=0.98;u.pitch=1;u.volume=1;
+      if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-GB';
+      var begun=false;
+      u.onstart=function(){begun=true;clearTimeout(wd);st('speaking');};
+      u.onend=function(){if(id===token)fin();};
+      u.onerror=function(e){if(id!==token)return;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;V.broken=true;clearTimeout(wd);captionsOnly('silent');};
+      try{synth.resume();}catch(e){}
+      synth.speak(u);
+      wd=setTimeout(function(){if(id!==token||begun)return;V.broken=true;try{synth.cancel();}catch(e){}captionsOnly('silent');},3500);
+      mx=setTimeout(fin,words*750+5000);
+    },160);
+  };
+  V.retry=function(){V.broken=false;};
+  return V;
+})();
+
+/* ===== Power BI style dashboard ===== */
+(function(){
+var C=window.CORE,$=function(id){return document.getElementById(id);};
+if(!C||!$('pbi'))return;
+var ROWS=C.ROWS,CITIES=C.CITIES,A=C.A,W=C.WEEKS;
+var COL={};CITIES.forEach(function(c){COL[c.n]=c.col;});
+var fm=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});};
+var M={
+ orders:{l:'Orders',sum:1,get:function(r){return r.orders;},f:function(v){return fm(v);},good:1,unit:''},
+ dm:{l:'Delivery time',get:function(r){return r.dm;},f:function(v){return fm(v,1)+' min';},good:-1,tgt:A.target},
+ riders:{l:'Active riders',sum:1,avgweek:1,get:function(r){return r.riders;},f:function(v){return fm(v);},good:1},
+ cpo:{l:'Cost per order',get:function(r){return r.pay+r.inc;},f:function(v){return '₦'+fm(v);},good:-1},
+ rating:{l:'Rating (1-5)',get:function(r){return r.rating;},f:function(v){return fm(v,2);},good:1,tgt:4.6},
+ contrib:{l:'Contribution / order',get:function(r){return C.contrib(r,A);},f:function(v){return '₦'+fm(v);},good:1}
+};
+var ORDER=['orders','dm','riders','cpo','rating','contrib'];
+var S={cities:CITIES.map(function(c){return c.n;}),period:13,metric:'orders',cmp:true,tgt:true,tot:false};
+function sel(w0,w1){return ROWS.filter(function(r){return r.w>=w0&&r.w<=w1&&S.cities.indexOf(r.city)>-1;});}
+function agg(m,rows,weeks){
+  if(!rows.length)return null;var d=M[m];
+  if(d.sum&&!d.avgweek)return rows.reduce(function(a,r){return a+d.get(r);},0);
+  if(d.avgweek){return rows.reduce(function(a,r){return a+d.get(r);},0)/weeks;}
+  var o=0,s=0;rows.forEach(function(r){o+=r.orders;s+=d.get(r)*r.orders;});return s/o;
+}
+function weekVal(m,w){var rows=sel(w,w);if(!rows.length)return null;var d=M[m];
+  if(d.sum)return rows.reduce(function(a,r){return a+d.get(r);},0);
+  var o=0,s=0;rows.forEach(function(r){o+=r.orders;s+=d.get(r)*r.orders;});return s/o;}
+var tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+function showTip(e,t){tip.innerHTML=t;tip.style.opacity=1;var x=e.clientX+14,y=e.clientY+14;if(x>innerWidth-250)x=e.clientX-250;tip.style.left=x+'px';tip.style.top=y+'px';}
+document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t&&$('pbi').contains(t))showTip(e,t.getAttribute('data-tip'));else tip.style.opacity=0;});
+document.addEventListener('touchstart',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t&&$('pbi').contains(t)){var p=e.touches[0];showTip(p,t.getAttribute('data-tip'));setTimeout(function(){tip.style.opacity=0;},1800);}},{passive:true});
+
+/* ---- slicers ---- */
+var chips=$('dCities');
+CITIES.forEach(function(c){var b=document.createElement('button');b.className='pchip';b.type='button';b.dataset.c=c.n;b.innerHTML='<i style="background:'+c.col+'"></i>'+c.n;
+  b.onclick=function(){var i=S.cities.indexOf(c.n);if(i>-1){if(S.cities.length>1)S.cities.splice(i,1);}else S.cities.push(c.n);draw();};chips.appendChild(b);});
+[].forEach.call($('dPeriod').querySelectorAll('button'),function(b){b.onclick=function(){S.period=+b.dataset.p;draw();};});
+ORDER.concat(['reorder']).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k==='reorder'?'Reorder rate':M[k].l;$('dMetric').appendChild(o);});
+M.reorder={l:'Reorder rate',get:function(r){return r.reorder;},f:function(v){return fm(v,1)+'%';},good:1};
+$('dMetric').onchange=function(){S.metric=this.value;draw();};
+$('dCmp').onchange=function(){S.cmp=this.checked;draw();};$('dTgt').onchange=function(){S.tgt=this.checked;draw();};$('dTot').onchange=function(){S.tot=this.checked;draw();};
+$('dReset').onclick=function(){S={cities:CITIES.map(function(c){return c.n;}),period:13,metric:'orders',cmp:true,tgt:true,tot:false};$('dCmp').checked=true;$('dTgt').checked=true;$('dTot').checked=false;draw();};
+
+/* ---- chart helpers ---- */
+function scale(v0,v1,p0,p1){return function(v){return p0+(v-v0)/(v1-v0||1)*(p1-p0);};}
+function line(series,labels,opt){
+  var w=620,h=250,L=46,R=14,T=12,B=26,all=[];
+  series.forEach(function(s){s.v.forEach(function(v){if(v!=null)all.push(v);});});
+  if(opt.tgt!=null)all.push(opt.tgt);
+  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*0.12||1;mn-=pad;mx+=pad;if(opt.zero)mn=Math.max(0,mn);
+  var sx=scale(0,labels.length-1,L,w-R),sy=scale(mn,mx,h-B,T),o='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opt.title)+'">';
+  for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=sy(v);o+='<line class="ax" x1="'+L+'" x2="'+(w-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+opt.fmt(v)+'</text>';}
+  var step=Math.ceil(labels.length/8);labels.forEach(function(lb,i){if(i%step===0||i===labels.length-1)o+='<text x="'+sx(i)+'" y="'+(h-8)+'" text-anchor="middle">'+lb+'</text>';});
+  if(opt.tgt!=null){var ty=sy(opt.tgt);o+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+ty+'" y2="'+ty+'" stroke="#C0392B" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(w-R)+'" y="'+(ty-5)+'" text-anchor="end" style="fill:#C0392B">target '+opt.fmt(opt.tgt)+'</text>';}
+  series.forEach(function(s){var d='',pen=false;s.v.forEach(function(v,i){if(v==null){pen=false;return;}d+=(pen?'L':'M')+sx(i).toFixed(1)+' '+sy(v).toFixed(1);pen=true;});
+    o+='<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="'+(s.dash?1.6:2.5)+'"'+(s.dash?' stroke-dasharray="4 3"':'')+' stroke-linejoin="round"/>';
+    s.v.forEach(function(v,i){if(v==null)return;o+='<circle cx="'+sx(i).toFixed(1)+'" cy="'+sy(v).toFixed(1)+'" r="4.5" fill="'+s.c+'" fill-opacity="0.01" stroke="none" data-tip="<b>'+s.n+'</b><br>'+labels[i]+': '+opt.fmt(v)+'"/>';});});
+  return o+'</svg>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function spark(vals,col){var v=vals.filter(function(x){return x!=null;});if(v.length<2)return '';var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),w=100,h=26,sx=scale(0,v.length-1,1,w-1),sy=scale(mn,mx,h-2,2),d='';v.forEach(function(x,i){d+=(i?'L':'M')+sx(i).toFixed(1)+' '+sy(x).toFixed(1);});return '<svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2"/></svg>';}
+
+/* ---- draw ---- */
+function draw(){
+  [].forEach.call(chips.children,function(b){b.setAttribute('aria-pressed',S.cities.indexOf(b.dataset.c)>-1);});
+  [].forEach.call($('dPeriod').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',+b.dataset.p===S.period);});
+  $('dMetric').value=S.metric;
+  var w1=W,w0=W-S.period+1,p1=w0-1,p0=w0-S.period;
+  /* KPI cards */
+  var k='';
+  ORDER.forEach(function(m){
+    var d=M[m],cur=agg(m,sel(w0,w1),S.period),prev=S.cmp&&p1>=1?agg(m,sel(Math.max(1,p0),p1),S.period):null,dl='<span class="d n">no prior period</span>';
+    if(cur!=null&&prev!=null&&prev!==0){var pc=(cur-prev)/prev*100,good=(pc*d.good)>0;dl='<span class="d '+(Math.abs(pc)<0.05?'n':good?'g':'b')+'">'+(pc>0?'▲ ':'▼ ')+fm(Math.abs(pc),1)+'% vs prior '+S.period+'w</span>';}
+    var sp=[];for(var w=w0;w<=w1;w++)sp.push(weekVal(m,w));
+    k+='<button class="kc" type="button" data-m="'+m+'" aria-pressed="'+(S.metric===m)+'"><span class="l">'+d.l+(m==='orders'?' (total)':'')+'</span><span class="v">'+(cur==null?'—':d.f(cur))+'</span>'+dl+spark(sp,'#F2A900')+'</button>';});
+  $('dK').innerHTML=k;[].forEach.call($('dK').children,function(b){b.onclick=function(){S.metric=b.dataset.m;draw();};});
+  /* trend */
+  var labels=[],series=[],md=M[S.metric];for(var w=w0;w<=w1;w++)labels.push('W'+w);
+  S.cities.forEach(function(cn){var vals=[];for(var w=w0;w<=w1;w++){var r=ROWS.filter(function(x){return x.city===cn&&x.w===w})[0];vals.push(r?md.get(r):null);}series.push({n:cn,c:COL[cn],v:vals});});
+  if(S.tot&&S.cities.length>1){var tv=[];for(var w=w0;w<=w1;w++)tv.push(weekVal(S.metric,w));series.push({n:'Total / weighted',c:'#8A8886',v:tv,dash:1});}
+  $('dTrendT').textContent=md.l+' by week';
+  $('dTrend').innerHTML=line(series,labels,{title:md.l+' trend',fmt:function(v){return md.f(v).replace(' min','');},tgt:(S.tgt&&md.tgt!=null)?md.tgt:null,zero:S.metric==='orders'||S.metric==='riders'});
+  $('dLeg').innerHTML=series.map(function(s){return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>';}).join('');
+  /* bar: delivery time latest week, all cities, click to filter */
+  var o='<svg viewBox="0 0 330 190">',mx=60,sx=scale(0,mx,92,310),ty=sx(A.target);
+  CITIES.forEach(function(c,i){var r=ROWS.filter(function(x){return x.city===c.n&&x.w===W;})[0],y=18+i*50,on=S.cities.indexOf(c.n)>-1;
+    o+='<text x="0" y="'+(y+20)+'" style="fill:var(--pb-ink);font-weight:600">'+c.n+'</text><rect class="bar" data-city="'+c.n+'" x="92" y="'+y+'" width="'+(sx(r.dm)-92)+'" height="30" rx="4" fill="'+c.col+'" opacity="'+(on?1:.28)+'" data-tip="<b>'+c.n+'</b><br>Delivery time, W'+W+': '+fm(r.dm,1)+' min<br>Click to filter"/><text x="'+(sx(r.dm)+5)+'" y="'+(y+20)+'" style="fill:var(--pb-ink);font-weight:700">'+fm(r.dm,1)+'</text>';});
+  o+='<line x1="'+ty+'" x2="'+ty+'" y1="4" y2="172" stroke="#C0392B" stroke-dasharray="5 4"/><text x="'+(ty+4)+'" y="184" style="fill:#C0392B">target '+A.target+' min</text></svg>';
+  $('dBar').innerHTML=o;[].forEach.call($('dBar').querySelectorAll('.bar'),function(b){b.onclick=function(){var cn=b.dataset.city;S.cities=(S.cities.length===1&&S.cities[0]===cn)?CITIES.map(function(c){return c.n;}):[cn];draw();};});
+  /* heat */
+  var H=C.heat(),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],mxh=0;H.forEach(function(r){r.forEach(function(v){mxh=Math.max(mxh,v);});});
+  var h='<svg viewBox="0 0 330 170">';H.forEach(function(r,d){h+='<text x="0" y="'+(d*21+21)+'">'+days[d]+'</text>';r.forEach(function(v,i){h+='<rect x="'+(34+i*22)+'" y="'+(d*21+8)+'" width="20" height="19" rx="3" fill="#F08A00" fill-opacity="'+(0.08+0.92*v/mxh).toFixed(2)+'" data-tip="'+days[d]+' '+(10+i)+':00<br>'+fm(v*100,1)+'% of weekly orders"/>';});});
+  for(var i=0;i<13;i+=3)h+='<text x="'+(44+i*22)+'" y="166" text-anchor="middle">'+(10+i)+'h</text>';
+  $('dHeat').innerHTML=h+'</svg>';
+  /* donut: where each order's revenue goes, latest week */
+  var rows=sel(W,W),n=0,pay=0,inc=0;rows.forEach(function(r){n+=r.orders;pay+=r.pay*r.orders;inc+=r.inc*r.orders;});pay/=n;inc/=n;
+  var rev=A.aov*A.comm/100+A.fee,parts=[['Rider pay',pay,'#6B7CFF'],['Incentives',inc,'#F2C811'],['Support & payments',A.support,'#8A8886'],['Contribution',rev-pay-inc-A.support,'#0FA595']],cx=80,cy=80,R=62,r2=38,a=-Math.PI/2,d='<svg viewBox="0 0 330 160">';
+  parts.forEach(function(p){var f=p[1]/rev,a2=a+f*Math.PI*2,x1=cx+R*Math.cos(a),y1=cy+R*Math.sin(a),x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2),x3=cx+r2*Math.cos(a2),y3=cy+r2*Math.sin(a2),x4=cx+r2*Math.cos(a),y4=cy+r2*Math.sin(a),lg=f>.5?1:0;
+    d+='<path d="M'+x1+' '+y1+' A'+R+' '+R+' 0 '+lg+' 1 '+x2+' '+y2+' L'+x3+' '+y3+' A'+r2+' '+r2+' 0 '+lg+' 0 '+x4+' '+y4+' Z" fill="'+p[2]+'" data-tip="<b>'+p[0]+'</b><br>₦'+fm(p[1])+' ('+fm(f*100,0)+'%)"/>';a=a2;});
+  d+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" style="fill:var(--pb-ink);font-weight:800;font-size:13px">₦'+fm(rev)+'</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle">per order</text>';
+  parts.forEach(function(p,i){d+='<rect x="168" y="'+(30+i*26)+'" width="10" height="10" rx="2" fill="'+p[2]+'"/><text x="184" y="'+(39+i*26)+'" style="fill:var(--pb-ink)">'+p[0]+'</text><text x="326" y="'+(39+i*26)+'" text-anchor="end" style="fill:var(--pb-ink);font-weight:700">₦'+fm(p[1])+'</text>';});
+  $('dDon').innerHTML=d+'</svg>';
+  /* matrix */
+  var t='<table class="mx"><tr><th>City</th><th>Orders</th><th>Del. min</th><th>Riders</th><th>₦/order</th><th>Rating</th><th>Contr.</th></tr>';
+  var tot={o:0,dm:0,rd:0,cp:0,rt:0,ct:0};
+  S.cities.forEach(function(cn){var rs=ROWS.filter(function(x){return x.city===cn&&x.w>=w0&&x.w<=w1;});if(!rs.length)return;
+    var o=0,dm=0,cp=0,rt=0,ct=0,last=rs[rs.length-1];rs.forEach(function(r){o+=r.orders;dm+=r.dm*r.orders;cp+=(r.pay+r.inc)*r.orders;rt+=r.rating*r.orders;ct+=C.contrib(r,A)*r.orders;});
+    dm/=o;cp/=o;rt/=o;ct/=o;tot.o+=o;tot.dm+=dm*o;tot.rd+=last.riders;tot.cp+=cp*o;tot.rt+=rt*o;tot.ct+=ct*o;
+    t+='<tr><td><b style="color:'+COL[cn]+'">●</b> '+cn+'</td><td>'+fm(o)+'</td><td class="'+(dm<=A.target?'cf-g':dm<=A.target+5?'cf-n':'cf-b')+'">'+fm(dm,1)+'</td><td>'+last.riders+'</td><td>₦'+fm(cp)+'</td><td class="'+(rt>=4.6?'cf-g':rt>=4.4?'cf-n':'cf-b')+'">'+fm(rt,2)+'</td><td class="'+(ct>=600?'cf-g':ct>=400?'cf-n':'cf-b')+'">₦'+fm(ct)+'</td></tr>';});
+  if(tot.o)t+='<tr class="tot"><td>Total</td><td>'+fm(tot.o)+'</td><td>'+fm(tot.dm/tot.o,1)+'</td><td>'+tot.rd+'</td><td>₦'+fm(tot.cp/tot.o)+'</td><td>'+fm(tot.rt/tot.o,2)+'</td><td>₦'+fm(tot.ct/tot.o)+'</td></tr>';
+  $('dMx').innerHTML=t+'</table>';
+  $('dNote').textContent='Sample data for three imaginary expansion cities launched in weeks 1, 7 and 13. Contribution per order = basket × '+A.comm+'% commission + ₦'+A.fee+' fee − rider pay − incentives − ₦'+A.support+' support. Click a KPI card or a bar to filter. Colours: green is on target, amber is close, red is off.';
+}
+draw();
+window.__dashDraw=draw;
+})();
+
+/* ===== SQL lab ===== */
+(function(){
+var C=window.CORE,$=function(id){return document.getElementById(id);};
+if(!C||!$('sqlq'))return;
+var ROWS=C.ROWS,A=C.A,W=C.WEEKS;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var fm=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});};
+var FN={
+ select:{t:'SELECT',kw:1,what:'Chooses which columns, and which calculated columns, appear in the result.',calls:['city','created_at','delivered_at','rider_id','rider_pay','incentive_pay'],ex:'SELECT city → one column called city'},
+ from:{t:'FROM',kw:1,what:'Names the table the rows come from. Here every row is one order.',calls:['orders'],ex:'FROM orders → start with all order rows'},
+ where:{t:'WHERE',kw:1,what:'Filters rows before anything is counted. It keeps only delivered orders from the last 8 weeks, so cancelled orders do not distort the numbers.',calls:['status','created_at'],ex:"status = 'delivered' → cancelled rows drop out"},
+ groupby:{t:'GROUP BY',kw:1,what:'Collapses many order rows into one row per group, here one row per city per week. Every other column must be a group or an aggregate.',calls:['city','created_at'],ex:'1,000 order rows → 1 row for Ilorin W26'},
+ orderby:{t:'ORDER BY',kw:1,what:'Sorts the final result so it reads top to bottom by city, then week.',calls:['city','week'],ex:'Ilorin W25, Ilorin W26, Kaduna W25 …'},
+ datetrunc:{t:'DATE_TRUNC(\'week\', created_at)',fn:1,what:'Cuts a timestamp down to the start of its week, so all orders in the same week share one label. In PostgreSQL weeks start on Monday.',calls:['created_at'],ex:'2026-12-09 14:20 → 2026-12-07 00:00 (the Monday)'},
+ count:{t:'COUNT(*)',fn:1,what:'Counts the rows in each group. With one row per order, that is orders.',calls:['(every row)'],ex:'1,000 delivered rows in the group → 1,000'},
+ countd:{t:'COUNT(DISTINCT rider_id)',fn:1,what:'Counts unique values. A rider who did 40 orders is counted once, so this is rider supply, not order volume.',calls:['rider_id'],ex:'R1,R1,R2,R3,R3 → 3'},
+ avg:{t:'AVG(x)',fn:1,what:'Average of a number across the group. Here, the average delivery time in minutes.',calls:['(minutes per order)'],ex:'36, 40, 44 → 40'},
+ sum:{t:'SUM(x)',fn:1,what:'Adds up a number across the group. Here, all rider pay plus incentives paid.',calls:['rider_pay','incentive_pay'],ex:'₦1,100 + ₦400, ₦1,100 + ₦500 → ₦3,100'},
+ round:{t:'ROUND(x, n)',fn:1,what:'Rounds to n decimal places so the dashboard shows clean numbers.',calls:['(any number)'],ex:'ROUND(36.4286, 1) → 36.4'},
+ epoch:{t:'EXTRACT(EPOCH FROM …)',fn:1,what:'Turns a time difference into seconds. Dividing by 60 turns seconds into minutes. delivered_at − created_at is the delivery time of one order.',calls:['delivered_at','created_at'],ex:'12:05 → 12:41 = 2,160 s ÷ 60 = 36.0 min'},
+ interval:{t:"CURRENT_DATE - INTERVAL '8 weeks'",fn:1,what:'Today minus 8 weeks. The query always looks at a rolling window, so nobody edits dates by hand each week.',calls:['created_at'],ex:'2026-12-09 − 8 weeks → 2026-10-14'},
+ with:{t:'WITH weekly AS (…)',kw:1,what:'A common table expression (CTE). It names an intermediate result so the main query can read it like a table. It keeps long queries readable.',calls:['weekly (temporary)'],ex:'WITH weekly AS (SELECT …) SELECT … FROM weekly'},
+ lag:{t:'LAG(x) OVER (PARTITION BY … ORDER BY …)',fn:1,what:'A window function. It looks at the previous row in the same city, ordered by week, without collapsing rows. This is how week-on-week change is calculated.',calls:['orders','city','week'],ex:'Week 25: 4,000, week 26: 4,120 → LAG gives 4,000 on the W26 row'},
+ nullif:{t:'NULLIF(x, 0)',fn:1,what:'Returns NULL when x is 0. Dividing by NULL gives NULL instead of a divide-by-zero error, which matters in a city that has no orders last week.',calls:['(previous week orders)'],ex:'NULLIF(0, 0) → NULL, so 5 / NULL → NULL, no crash'},
+ join:{t:'JOIN … ON …',kw:1,what:'Matches rows in two tables. Each order is paired with its rating by order_id, so delivery speed and stars can be compared.',calls:['orders.order_id','ratings.order_id','ratings.stars'],ex:'order 1001 + rating 5 stars → one combined row'},
+ caseb:{t:'CASE WHEN … THEN … END',kw:1,what:'If-then logic inside SQL. Here it puts each order into a delivery-time band: fast, normal or slow.',calls:['delivered_at','created_at'],ex:"38 min → '1. up to 40 min'"},
+ rate:{t:'AVG(CASE WHEN reordered_14d …)',fn:1,what:'Turns yes/no into 1/0, then averages it. The result is the share of orders followed by another order within 14 days.',calls:['ratings.reordered_14d'],ex:'1,1,0,0 → 0.5 → 50%'},
+ contr:{t:'basket × commission + fee − costs',fn:1,what:'Contribution per order: what Glovo keeps from one order after paying the rider, the incentive and support costs. It is the number that tells you whether a city can grow profitably.',calls:['basket_value','commission_rate','delivery_fee','rider_pay','incentive_pay','support_cost'],ex:'₦8,500 × 18% + ₦900 − ₦1,500 − ₦250 = ₦680'}
+};
+var Q=[
+ {id:'q1',name:'1 · Weekly city scorecard',words:'For every city and week in the last 8 weeks: how many orders, how fast, how many riders, and what each order cost in rider pay and incentives.',reads:['orders: city, created_at, delivered_at, rider_id, rider_pay, incentive_pay, status'],
+  sql:"-- one row per city per week, last 8 weeks\n«select|SELECT»\n  city,\n  «datetrunc|DATE_TRUNC»('week', created_at) AS week,\n  «count|COUNT»(*) AS orders,\n  «round|ROUND»(«avg|AVG»(«epoch|EXTRACT»(EPOCH FROM\n    delivered_at - created_at) / 60), 1) AS avg_delivery_min,\n  «countd|COUNT»(DISTINCT rider_id) AS active_riders,\n  «round|ROUND»(«sum|SUM»(rider_pay + incentive_pay)\n    / «count|COUNT»(*), 0) AS cost_per_order_ngn\n«from|FROM» orders\n«where|WHERE» status = 'delivered'\n  AND created_at >= «interval|CURRENT_DATE - INTERVAL '8 weeks'»\n«groupby|GROUP BY» city, «datetrunc|DATE_TRUNC»('week', created_at)\n«orderby|ORDER BY» city, week;",
+  res:function(){var h=['city','week','orders','avg_delivery_min','active_riders','cost_per_order_ngn'],r=[];['Ilorin','Kaduna','Kano'].forEach(function(c){ROWS.filter(function(x){return x.city===c&&x.w>=W-1;}).forEach(function(x){r.push([c,'W'+x.w,fm(x.orders),fm(x.dm,1),x.riders,fm(x.pay+x.inc)]);});});return {h:h,r:r};}},
+ {id:'q2',name:'2 · Week-on-week change',words:'Orders per city per week, plus the percentage change from the previous week, to spot a stalling city early.',reads:['orders: city, created_at, status'],
+  sql:"«with|WITH» weekly AS (\n  «select|SELECT» city,\n         «datetrunc|DATE_TRUNC»('week', created_at) AS week,\n         «count|COUNT»(*) AS orders\n  «from|FROM» orders\n  «where|WHERE» status = 'delivered'\n  «groupby|GROUP BY» city, «datetrunc|DATE_TRUNC»('week', created_at)\n)\n«select|SELECT» city, week, orders,\n  «round|ROUND»(100.0 * (orders - «lag|LAG»(orders) OVER (\n      PARTITION BY city ORDER BY week))\n    / «nullif|NULLIF»(«lag|LAG»(orders) OVER (\n      PARTITION BY city ORDER BY week), 0), 1) AS wow_pct\n«from|FROM» weekly\n«orderby|ORDER BY» city, week;",
+  res:function(){var h=['city','week','orders','wow_pct'],r=[];['Ilorin','Kaduna','Kano'].forEach(function(c){var rs=ROWS.filter(function(x){return x.city===c;});rs.slice(-3).forEach(function(x){var p=rs[rs.indexOf(x)-1];r.push([c,'W'+x.w,fm(x.orders),p?fm((x.orders-p.orders)/p.orders*100,1)+'%':'NULL']);});});return {h:h,r:r};}},
+ {id:'q3',name:'3 · Speed vs rating vs reorders',words:'Do faster deliveries earn better ratings and more reorders? Groups orders into delivery-time bands and compares stars and 14-day reorder rate.',reads:['orders: order_id, created_at, delivered_at, status','ratings: order_id, stars, reordered_14d'],
+  sql:"«select|SELECT»\n  «caseb|CASE» WHEN «epoch|EXTRACT»(EPOCH FROM o.delivered_at\n         - o.created_at) / 60 <= 40 THEN '1. up to 40 min'\n       WHEN «epoch|EXTRACT»(EPOCH FROM o.delivered_at\n         - o.created_at) / 60 <= 45 THEN '2. 41 to 45 min'\n       ELSE '3. over 45 min' END AS delivery_band,\n  «count|COUNT»(*) AS orders,\n  «round|ROUND»(«avg|AVG»(r.stars), 2) AS avg_rating,\n  «round|ROUND»(100.0 * «rate|AVG»(CASE WHEN r.reordered_14d\n    THEN 1 ELSE 0 END), 1) AS reorder_pct\n«from|FROM» orders o\n«join|JOIN» ratings r ON r.order_id = o.order_id\n«where|WHERE» o.status = 'delivered'\n«groupby|GROUP BY» 1\n«orderby|ORDER BY» 1;",
+  res:function(){var b={a:{n:'1. up to 40 min',o:0,s:0,q:0},b:{n:'2. 41 to 45 min',o:0,s:0,q:0},c:{n:'3. over 45 min',o:0,s:0,q:0}};ROWS.forEach(function(x){var k=x.dm<=40?'a':x.dm<=45?'b':'c';b[k].o+=x.orders;b[k].s+=x.rating*x.orders;b[k].q+=x.reorder*x.orders;});
+    return {h:['delivery_band','orders','avg_rating','reorder_pct'],r:['a','b','c'].map(function(k){var x=b[k];return [x.n,fm(x.o),fm(x.s/x.o,2),fm(x.q/x.o,1)+'%'];})};}},
+ {id:'q4',name:'4 · Contribution per order',words:'What Glovo keeps from each order after the rider, incentive and support costs, by city, over the last 4 weeks. This is the profitability check before pushing growth.',reads:['orders: city, basket_value, commission_rate, delivery_fee, rider_pay, incentive_pay, support_cost, status, created_at'],
+  sql:"«select|SELECT» city,\n  «count|COUNT»(*) AS orders,\n  «round|ROUND»(«avg|AVG»(\n    «contr|basket_value * commission_rate + delivery_fee\n    - rider_pay - incentive_pay - support_cost»), 0)\n    AS contribution_per_order_ngn\n«from|FROM» orders\n«where|WHERE» status = 'delivered'\n  AND created_at >= «interval|CURRENT_DATE - INTERVAL '4 weeks'»\n«groupby|GROUP BY» city\n«orderby|ORDER BY» contribution_per_order_ngn DESC;",
+  res:function(){var r=['Ilorin','Kaduna','Kano'].map(function(c){var rs=ROWS.filter(function(x){return x.city===c&&x.w>W-4;}),o=0,s=0;rs.forEach(function(x){o+=x.orders;s+=C.contrib(x,A)*x.orders;});return [c,o,s/o];}).sort(function(a,b){return b[2]-a[2];});return {h:['city','orders','contribution_per_order_ngn'],r:r.map(function(x){return [x[0],fm(x[1]),fm(x[2])];})};}}
+];
+var cur=0,fk=null;
+var tabs=$('sqlTabs');Q.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.textContent=q.name;b.setAttribute('aria-pressed',i===0);b.onclick=function(){cur=i;fk=null;draw();};tabs.appendChild(b);});
+function draw(){
+  var q=Q[cur];[].forEach.call(tabs.children,function(b,i){b.setAttribute('aria-pressed',i===cur);});
+  var html=esc(q.sql).replace(/«([a-z]+)\|([^»]+)»/g,function(m,k,t){var f=FN[k];return '<span class="tk '+(f.kw?'kw':'fn')+'" role="button" tabindex="0" data-k="'+k+'" aria-pressed="false">'+t+'</span>';}).replace(/(-- [^\n]*)/g,'<span class="cm">$1</span>');
+  $('sqlq').innerHTML=html;
+  [].forEach.call($('sqlq').querySelectorAll('.tk'),function(s){var go=function(){show(s.dataset.k);};s.onclick=go;s.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+  $('sqlWords').textContent='In plain words: '+q.words;
+  $('sqlReads').innerHTML='<b>What it calls:</b> '+q.reads.map(function(x){return '<span class="callc">'+esc(x)+'</span>';}).join(' ');
+  var r=q.res();$('sqlRes').innerHTML='<table class="t"><tr>'+r.h.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+r.r.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+  var first=q.sql.match(/«([a-z]+)\|/)[1];show(fk&&FN[fk]?fk:first);
+}
+function show(k){fk=k;var f=FN[k];
+  [].forEach.call($('sqlq').querySelectorAll('.tk'),function(s){s.setAttribute('aria-pressed',s.dataset.k===k);});
+  $('fnbox').innerHTML='<h4><code>'+esc(f.t)+'</code></h4><dl><dt>What it does</dt><dd>'+esc(f.what)+'</dd><dt>It calls</dt><dd class="callrow">'+f.calls.map(function(c){return '<span class="callc">'+esc(c)+'</span>';}).join('')+'</dd><dt>Example</dt><dd><code>'+esc(f.ex)+'</code></dd></dl>';}
+draw();
+})();
+
+/* ===== Value & ROI ===== */
+(function(){
+var C=window.CORE,$=function(id){return document.getElementById(id);};
+if(!C||!$('valCtl'))return;
+var fm=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});};
+var P=Object.assign({},C.DEF);
+var SPEC=[
+ ['City today',[['orders','Orders per week',500,15000,100,function(v){return fm(v);}],['aov','Average basket (₦)',3000,20000,250,function(v){return '₦'+fm(v);}],['comm','Commission (%)',5,30,1,function(v){return v+'%';}],['fee','Delivery fee (₦)',300,2000,50,function(v){return '₦'+fm(v);}],['rider','Rider cost per order (₦)',800,2500,25,function(v){return '₦'+fm(v);}],['support','Support & payment cost (₦)',100,600,10,function(v){return '₦'+fm(v);}]]],
+ ['The fix: wait less at the restaurant',[['mins','Minutes saved per order',0,10,0.5,function(v){return v+' min';}],['perMin','Rider time cost (₦ / min)',5,50,1,function(v){return '₦'+v;}],['reorderShare','Orders that are reorders (%)',10,70,1,function(v){return v+'%';}],['sens','Reorder drop per minute of delay (%)',0,3,0.1,function(v){return v.toFixed(1)+'%';}],['rtPer','Reorder points per +0.1 rating',0,3,0.1,function(v){return v.toFixed(1)+' pt';}]]],
+ ['Cost of the fix',[['oneoff','One-off cost (₦)',0,2000000,25000,function(v){return '₦'+fm(v);}],['weekly','Running cost per week (₦)',0,200000,5000,function(v){return '₦'+fm(v);}],['weeks','Weeks to judge it over',4,52,1,function(v){return v+' wk';}]]]
+];
+var box=$('valCtl');
+SPEC.forEach(function(g){var d=document.createElement('div');d.className='ctlgrp';d.innerHTML='<h4>'+g[0]+'</h4>';
+  g[1].forEach(function(c){var r=document.createElement('div');r.className='ctl';r.innerHTML='<label for="v_'+c[0]+'">'+c[1]+'</label><input type="range" id="v_'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+P[c[0]]+'"><output id="o_'+c[0]+'"></output>';d.appendChild(r);
+    r.querySelector('input').oninput=function(e){P[c[0]]=+e.target.value;draw();};});box.appendChild(d);});
+var rt=document.createElement('div');rt.className='ctlgrp';rt.innerHTML='<h4>Which link to satisfaction do I use?</h4><div class="seg" id="vRoute"><button type="button" data-r="delay" aria-pressed="true">Delay claim</button><button type="button" data-r="rating" aria-pressed="false">Rating link</button></div><p class="muted" style="font-size:12px" id="vRouteNote"></p>';box.appendChild(rt);
+[].forEach.call(rt.querySelectorAll('button'),function(b){b.onclick=function(){P.route=b.dataset.r;draw();};});
+function wf(m){
+  var steps=[['Today / week',m.base,'b'],['+ Rider time saved',m.timeSave,'u'],['+ Extra reorders',m.extra,'u'],['− Running cost',-m.p.weekly,'d'],['After the fix',m.after,'b']];
+  var w=620,h=230,L=10,T=22,B=44,bw=84,gap=(w-L*2-bw*5)/4,max=Math.max(m.base,m.after)*1.02,min=Math.min(m.base,m.after)*0.9;
+  var sy=function(v){return T+(1-(v-min)/(max-min))*(h-T-B);},o='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Weekly contribution bridge">',run=0;
+  steps.forEach(function(s,i){var x=L+i*(bw+gap),y0,y1,col;
+    if(s[2]==='b'){y0=sy(min);y1=sy(s[1]);col='#6B7CFF';run=s[1];}else{y0=sy(run);run+=s[1];y1=sy(run);col=s[2]==='u'?'#0FA595':'#C0392B';}
+    var top=Math.min(y0,y1),hh=Math.max(2,Math.abs(y1-y0));
+    o+='<rect x="'+x+'" y="'+top+'" width="'+bw+'" height="'+hh+'" rx="4" fill="'+col+'"/><text x="'+(x+bw/2)+'" y="'+(top-6)+'" text-anchor="middle" style="fill:var(--ink);font-weight:700">'+(s[2]==='b'?'₦'+fm(s[1]/1000)+'k':(s[1]>=0?'+':'−')+'₦'+fm(Math.abs(s[1])/1000,1)+'k')+'</text><text x="'+(x+bw/2)+'" y="'+(h-24)+'" text-anchor="middle">'+s[0]+'</text>';});
+  return o+'<text x="'+(w/2)+'" y="'+(h-6)+'" text-anchor="middle">Weekly contribution in naira (the axis starts above zero to make the change visible)</text></svg>';}
+function draw(){
+  SPEC.forEach(function(g){g[1].forEach(function(c){$('o_'+c[0]).textContent=c[5](P[c[0]]);$('v_'+c[0]).value=P[c[0]];});});
+  [].forEach.call($('vRoute').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.r===P.route);});
+  $('vRouteNote').textContent=P.route==='delay'?'TechCabal (2025) reports Glovo saying every 10 minutes of delay cuts reorders by 20%. That is 2% per minute. It is not a published study, so treat it as an upper bound and test it on real data.':'My own illustrative link: each minute saved lifts the rating by 0.032, and each +0.1 rating lifts the reorder rate by the points set here. Replace it with the real relationship from the ratings table.';
+  var m=C.model(P);
+  $('vTiles').innerHTML=[['₦'+fm(m.cpo),'Contribution per order today'],['₦'+fm(m.benefit),'Benefit per week'],[(m.roi>=0?'+':'')+fm(m.roi,0)+'%','ROI over '+P.weeks+' weeks'],[isFinite(m.payback)?fm(m.payback,1)+' wk':'never','Payback on the one-off cost']].map(function(t){return '<div class="vt"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join('');
+  $('vChain').innerHTML=[['Time','Save '+P.mins+' min per order, worth ₦'+fm(m.timeSave)+' a week in rider time.'],['Satisfaction','Rating about +'+m.ratingGain.toFixed(2)+' stars (illustrative).'],['Reorders','Reorders rise '+fm(m.lift*100,1)+'% of orders, about '+fm(m.extraOrders)+' extra orders a week.'],['Value','Extra contribution ₦'+fm(m.extra)+' a week at ₦'+fm(m.cpo)+' per order.'],['ROI','Benefit ₦'+fm(m.gain)+' vs cost ₦'+fm(m.cost)+' over '+P.weeks+' weeks.']].map(function(c){return '<div><b>'+c[0]+'</b>'+c[1]+'</div>';}).join('');
+  $('vWf').innerHTML=wf(m);
+  var S='<table class="t"><tr><th>ROI over '+P.weeks+' wk (delay claim)</th><th>0.5% / min</th><th>1% / min</th><th>2% / min</th></tr>';[1,3,5].forEach(function(mi){S+='<tr><td>'+mi+' min saved</td>'+[0.5,1,2].map(function(s){var r=C.model(Object.assign({},P,{route:'delay',mins:mi,sens:s}));return '<td>'+(r.roi>=0?'+':'')+fm(r.roi,0)+'%</td>';}).join('')+'</tr>';});$('vSens').innerHTML=S+'</table>';
+  /* rider utilisation */
+  var pay=+$('u_pay').value,d0=+$('u_d0').value,d1=+$('u_d1').value,ord=+$('u_ord').value;
+  $('o_u_pay').textContent='₦'+fm(pay);$('o_u_d0').textContent=d0.toFixed(1)+' / hr';$('o_u_d1').textContent=d1.toFixed(1)+' / hr';$('o_u_ord').textContent=fm(ord);
+  var c0=pay/d0,c1=pay/d1,sv=(c0-c1)*ord;
+  $('uOut').innerHTML=[['₦'+fm(c0),'Rider cost per order now'],['₦'+fm(c1),'After the change'],['₦'+fm(sv),'Saved per week'],['₦'+fm(sv*52/1e6,1)+'m','Saved per year']].map(function(t){return '<div class="vt"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join('');
+}
+['u_pay','u_d0','u_d1','u_ord'].forEach(function(id){$(id).oninput=draw;});
+draw();
+})();
+
+/* ===== live presentation ===== */
+(function(){
+var D=window.DECK,$=function(id){return document.getElementById(id);};
+if(!D||!$('dkBox'))return;
+var SL=D.SLIDES,i=0,tpl='sun',playing=false,pt=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var mail=(document.querySelector('a[href^="mailto:"]')||{}).textContent||'';
+function srcFoot(s){var parts=[];if(s.foot)parts.push(esc(s.foot));if(s.src&&s.src.length)parts.push('Sources: '+s.src.map(function(n){return '<sup>'+n+'</sup>';}).join(' ')+' (listed at the bottom of the page)');return parts.length?'<div class="foot">'+parts.join(' · ')+'</div>':'';}
+function render(s,idx){
+  var h='<div class="sld"><div class="k">'+esc(s.k)+'</div>';
+  if(s.t==='title')h+='<h3 class="xl" style="margin-top:70px">'+esc(s.title)+'</h3><div class="sub">'+esc(s.sub)+'</div><div class="sub" style="margin-top:auto;color:var(--s-acc2);font-weight:700">'+esc(s.who)+'</div>';
+  else if(s.t==='stats')h+='<h3>'+esc(s.title)+'</h3><div class="big">'+s.stats.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div>'+srcFoot(s);
+  else if(s.t==='cards')h+='<h3>'+esc(s.title)+'</h3><div class="cards" style="--n:'+s.cards.length+'">'+s.cards.map(function(x){return '<div><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p></div>';}).join('')+'</div>'+srcFoot(s);
+  else if(s.t==='table')h+='<h3>'+esc(s.title)+'</h3><table><tr>'+s.head.map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+'</tr>'+s.rows.map(function(r){return '<tr>'+r.map(function(c,ci){return '<td'+(ci===0?' style="font-weight:700"':'')+'>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table>'+srcFoot(s);
+  else if(s.t==='steps')h+='<h3>'+esc(s.title)+'</h3><div class="steps">'+s.steps.map(function(x){return '<div><b>'+esc(x[0])+'</b><h4>'+esc(x[1])+'</h4><p>'+esc(x[2])+'</p></div>';}).join('')+'</div>'+srcFoot(s);
+  else if(s.t==='chain')h+='<h3>'+esc(s.title)+'</h3><div class="chn">'+s.chain.map(function(x){return '<div><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';}).join('')+'</div><div class="ex">'+esc(s.ex)+'</div>'+srcFoot(s);
+  else if(s.t==='close')h+='<h3 class="xl" style="margin-top:70px">'+esc(s.title)+'</h3>'+s.lines.map(function(l){return '<div class="sub">'+esc(l==='@@EMAIL@@'?mail:l)+'</div>';}).join('')+srcFoot(s);
+  return h+'<div class="pg">'+(idx+1)+' / '+SL.length+'</div></div>';
+}
+function notesHtml(s){return '<h4>Presentation notes · '+esc(s.title)+'</h4>'+s.notes.map(function(p){return '<p>'+esc(p).replace(/\[(\d+)\]/g,'<sup class="rf"><a href="#ref-$1">$1</a></sup>')+'</p>';}).join('')+'<p class="muted" style="font-size:12px">Spoken line: '+esc(s.say)+'</p>';}
+var scale=$('dkScale'),box=$('dkBox');
+function fit(){var full=box.classList.contains('full'),w=full?innerWidth:box.clientWidth,hh=full?innerHeight:box.clientHeight,k=Math.min(w/960,hh/540);scale.style.transform=full?'translate(-50%,-50%) scale('+k+')':'scale('+k+')';}
+function show(n){i=(n+SL.length)%SL.length;scale.setAttribute('data-tpl',tpl);scale.innerHTML=render(SL[i],i);$('dkNotes').innerHTML=notesHtml(SL[i]);$('dkSn').textContent=(i+1)+' / '+SL.length;$('dkCap').textContent='';
+  [].forEach.call($('dkThumbs').children,function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});fit();}
+SL.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.textContent=(k+1);b.title=s.title;b.setAttribute('aria-label','Slide '+(k+1)+': '+s.title);b.onclick=function(){stop();show(k);};$('dkThumbs').appendChild(b);});
+function stop(){playing=false;clearTimeout(pt);if(window.VOX)VOX.stop();$('dkPlay').textContent='▶ Play with voice';$('dkPlay2').textContent='▶';$('dkCap').style.display='none';}
+function play(){
+  if(playing){stop();return;}
+  playing=true;$('dkPlay').textContent='⏸ Stop';$('dkPlay2').textContent='⏸';
+  (function step(){
+    if(!playing)return;var s=SL[i];$('dkCap').style.display='block';$('dkCap').textContent=s.say;
+    VOX.say(s.say,function(){if(!playing)return;pt=setTimeout(function(){if(!playing)return;if(i>=SL.length-1){stop();return;}show(i+1);step();},900);});
+  })();
+}
+$('dkPrev').onclick=$('dkPrev2').onclick=function(){stop();show(i-1);};$('dkNext').onclick=$('dkNext2').onclick=function(){stop();show(i+1);};
+$('dkPlay').onclick=$('dkPlay2').onclick=play;
+[].forEach.call($('dkTpl').querySelectorAll('button'),function(b){b.onclick=function(){tpl=b.dataset.t;[].forEach.call($('dkTpl').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b);});scale.setAttribute('data-tpl',tpl);};});
+function enter(){box.classList.add('full');document.body.style.overflow='hidden';if(box.requestFullscreen)box.requestFullscreen().catch(function(){});fit();wake();}
+function leave(){box.classList.remove('full','idle');document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});fit();}
+$('dkFull').onclick=enter;$('dkExit').onclick=leave;
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&box.classList.contains('full'))leave();});
+document.addEventListener('keydown',function(e){if(!box.classList.contains('full'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();stop();show(i+1);}else if(e.key==='ArrowLeft'){stop();show(i-1);}else if(e.key==='Escape'){leave();}});
+addEventListener('resize',fit);
+var it=null;function wake(){box.classList.remove('idle');clearTimeout(it);it=setTimeout(function(){if(box.classList.contains('full'))box.classList.add('idle');},3000);}
+['pointermove','pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){if(box.classList.contains('full'))wake();},{passive:true});});
+window.__deckFit=fit;
+show(0);
+})();
+
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ---------- tabs ---------- */
+var tabs=[].slice.call(document.querySelectorAll('#tabs [role=tab]'));
+function selTab(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;});if(window.__deckFit)setTimeout(window.__deckFit,30);}
+tabs.forEach(function(b,i){
+  b.onclick=function(){selTab(b);};
+  b.onkeydown=function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+    if(n<0)return;e.preventDefault();n=(n+tabs.length)%tabs.length;tabs[n].focus();selTab(tabs[n]);};
+});
+
+/* ---------- 1. city scoring ---------- */
+var CR=['Demand','Partner supply','Rider supply','Reach from Ibadan hub'];
+var CITIES=[{n:'Ilorin',s:[3,3,4,5]},{n:'Kaduna',s:[4,3,3,2]},{n:'Kano',s:[5,3,4,1]}];
+var W=[3,3,3,3];
+var sl=$('sliders');
+CR.forEach(function(c,i){
+  var d=document.createElement('div');d.className='sl';
+  d.innerHTML='<label for="w'+i+'">'+c+'</label><input type="range" id="w'+i+'" min="0" max="5" step="1" value="'+W[i]+'"><b id="wv'+i+'">'+W[i]+'</b>';
+  sl.appendChild(d);
+  d.querySelector('input').oninput=function(e){W[i]=+e.target.value;$('wv'+i).textContent=W[i];rank();};
+});
+var hint=document.createElement('p');hint.className='muted';hint.style.fontSize='13px';hint.textContent='Weight 0 to 5 for each factor. Higher means it matters more.';sl.appendChild(hint);
+function rank(){
+  var tw=W.reduce(function(a,b){return a+b;},0)||1;
+  var rows=CITIES.map(function(c){var sc=c.s.reduce(function(a,v,i){return a+v*W[i];},0)/tw;return {n:c.n,s:c.s,sc:sc};}).sort(function(a,b){return b.sc-a.sc;});
+  $('rank').innerHTML='<tr><th>#</th><th>City</th><th>Score</th><th>'+CR.map(function(c){return c.split(' ')[0];}).join('</th><th>')+'</th></tr>'+
+    rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td><b>'+r.n+'</b></td><td style="min-width:90px"><div class="bar"><i style="width:'+(r.sc/5*100).toFixed(0)+'%"></i></div>'+r.sc.toFixed(1)+'</td><td>'+r.s.join('</td><td>')+'</td></tr>';}).join('');
+}
+rank();
+
+/* ---------- 2. reports ---------- */
+var REP={
+ w:'<div><b>Subject:</b> Week 8 · Orders up 4.6% to 4,120, delivery time 38 min</div>'+
+   '<h4>What changed</h4><ul><li>Orders: 4,120, up 4.6% on last week.</li><li>Delivery time: 38 min, down from 39.</li><li>Riders: 55, up 3.</li><li>Cost per order: ₦1,545, down ₦25.</li></ul>'+
+   '<h4>Why (my read)</h4><ul><li>The prep-time retraining finished in the two busiest vendor clusters, so riders wait less.</li><li>More riders on evening shifts. I will confirm this from the shift data before I call it a cause.</li></ul>'+
+   '<h4>Next week</h4><ul><li>Re-time prep at the five slowest vendors.</li><li>Check that evening incentives are paying for riders who would not otherwise log on.</li></ul>'+
+   '<h4>Need from you</h4><ul><li>A decision on extending the evening incentive for two more weeks.</li></ul>',
+ d:'<div><b>Subject:</b> Daily update · Tuesday</div>'+
+   '<h4>Done</h4><ul><li>Verified 6 new vendors and logged their pins on the map.</li><li>Ran the duplicate check on yesterday\'s rider sign-ups. Found 2 to review.</li></ul>'+
+   '<h4>Blocked</h4><ul><li>One vendor has not sent its signed agreement. I am visiting tomorrow.</li></ul>'+
+   '<h4>Tomorrow</h4><ul><li>Vendor visit, prep-time check at three stores, and the weekly report draft.</li></ul>'
+};
+function setRep(k){$('rep').innerHTML=REP[k];[].forEach.call(document.querySelectorAll('#repSeg button'),function(b){b.setAttribute('aria-pressed',b.dataset.r===k);});}
+[].forEach.call(document.querySelectorAll('#repSeg button'),function(b){b.onclick=function(){setRep(b.dataset.r);};});
+setRep('w');
+
+/* ---------- 3. data clean-up ---------- */
+var SAMPLE={
+ orders:'order_id,city,created_at,delivered_at,amount\n1001,Lagos,2026-03-02 12:05,2026-03-02 12:41,"₦4,500"\n1002,lagos ,2026-03-02 12:10,2026-03-02 12:58,3200\n1002,Lagos,2026-03-02 12:10,2026-03-02 12:58,3200\n1003,Abuja,2026-03-02 13:00,,2800\n1004,IBADAN,2026-03-02 13:20,2026-03-02 13:05,2500\n1005,Port Harcourt,2026-03-02 14:00,2026-03-02 14:35,-900\n1006,Lagos,02/03/2026 14:30,02/03/2026 15:02,3900\n1007,Abuja,2026-03-02 15:00,2026-03-02 15:40,abc\n1008,Ibadan,2026-03-02 15:10,2026-03-02 15:44,"₦ 2,100"',
+ riders:'rider_id,name,phone,vehicle_plate,city,id_check\nR01,Ade Bola,0803 456 7890,lag 123 xy,lagos,yes\nR01,Ade Bola,0803 456 7890,lag 123 xy,lagos,yes\nR02,Chika Obi,+2348051234567,ABJ-456-ZZ,Abuja ,YES\nR03,,08061112222,KJA 789 AB,Ibadan,yes\nR04,Musa Lawal,0803-456-7890,LND 222 QQ,Lagos,Yes\nR05,Tola Ade,12345,IBD 101 CC,ibadan,no\nR06,Femi Kalu,2348099990000,PH 555 RR,Port harcourt,yes\nR07,Amaka Eze,07012345678,,Abuja,pending'
+};
+function parseCSV(t){var rows=[],r=[],f='',q=false,i,c;t=t.replace(/\r/g,'');
+  for(i=0;i<t.length;i++){c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'){r.push(f);rows.push(r);r=[];f='';}else f+=c;}
+  if(f.length||r.length){r.push(f);rows.push(r);}
+  return rows.filter(function(r){return r.join('').trim()!=='';});}
+function pad(n){return String(n).padStart(2,'0');}
+function pDate(s){s=(s||'').trim();if(!s)return null;var m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/);
+  if(m)return new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T](\d{1,2}):(\d{2})/);if(m)return new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]);return undefined;}
+function fDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+function tc(s){return s.trim().replace(/\s+/g,' ').toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});}
+function phone(s){var d=s.replace(/[^\d+]/g,'').replace(/^\+/,'');if(/^234\d{10}$/.test(d))return '+'+d;if(/^0\d{10}$/.test(d))return '+234'+d.slice(1);if(/^\d{10}$/.test(d))return '+234'+d;return null;}
+
+function cleanOrders(rows){
+  var seen={},out=[];
+  rows.forEach(function(r){
+    var res={cells:[],status:'ok',notes:[]},id=(r[0]||'').trim();
+    function note(s,st){res.notes.push(s);var rank={ok:0,fixed:1,flagged:2,removed:3};if(rank[st]>rank[res.status])res.status=st;}
+    var city=tc(r[1]||''),cOut=city;if(city!==(r[1]||''))note('city name tidied','fixed');
+    var a=pDate(r[2]),b=pDate(r[3]),aOut=r[2]||'',bOut=r[3]||'';
+    if(a){aOut=fDate(a);if(aOut!==r[2])note('date format fixed','fixed');}else note('order time unreadable','flagged');
+    if(b){bOut=fDate(b);if(bOut!==r[3]&&res.notes.indexOf('date format fixed')<0)note('date format fixed','fixed');}
+    else if(b===null){note('no delivery time, kept but left out of delivery stats','flagged');}else note('delivery time unreadable','flagged');
+    var am=(r[4]||'').replace(/[₦,\s]/g,''),amOut=r[4]||'';
+    if(am!==''&&!isNaN(+am)){if(+am<0)note('negative amount','removed');else{amOut=String(+am);if(amOut!==r[4])note('amount cleaned to a number','fixed');}}else note('amount is not a number','removed');
+    if(a&&b&&b<a)note('delivered before it was ordered','removed');
+    if(seen[id])note('duplicate order_id','removed');seen[id]=1;
+    res.cells=[{raw:id,val:id},{raw:r[1]||'',val:cOut},{raw:r[2]||'',val:aOut},{raw:r[3]||'',val:bOut},{raw:r[4]||'',val:amOut}];
+    res.mins=(a&&b&&b>=a&&res.status!=='removed')?(b-a)/60000:null;
+    out.push(res);});
+  return out;}
+
+var seenPh;
+function cleanRiders(rows,mask){
+  var seenRow={},seenPh={},out=[];
+  rows.forEach(function(r){
+    var res={cells:[],status:'ok',notes:[]},key=r.join('|').toLowerCase();
+    function note(s,st){res.notes.push(s);var rank={ok:0,fixed:1,flagged:2,removed:3};if(rank[st]>rank[res.status])res.status=st;}
+    var id=(r[0]||'').trim(),nm=tc(r[1]||''),ph=phone(r[2]||''),pl=(r[3]||'').trim().replace(/[-_\s]+/g,' ').toUpperCase(),city=tc(r[4]||''),idc=(r[5]||'').trim();
+    if(!nm)note('name missing','flagged');
+    var phOut=r[2]||'';
+    if(ph){phOut=ph;if(ph!==r[2])note('phone put in +234 format','fixed');}else note('phone number invalid','flagged');
+    if(!pl)note('plate missing','flagged');else if(pl!==(r[3]||''))note('plate tidied','fixed');
+    if(city!==(r[4]||''))note('city name tidied','fixed');
+    var idOut=idc.toLowerCase()==='yes'?'Yes':tc(idc);
+    if(idc.toLowerCase()!=='yes')note('ID check not complete, not cleared to ride','flagged');else if(idOut!==idc)note('ID check tidied','fixed');
+    if(seenRow[key])note('exact duplicate row','removed');seenRow[key]=1;
+    if(ph&&seenPh[ph]&&seenPh[ph]!==id)note('same phone as '+seenPh[ph]+', check if the same person','flagged');
+    if(ph&&!seenPh[ph])seenPh[ph]=id;
+    var showPh=phOut,showNm=nm;
+    if(mask){if(ph)showPh=ph.slice(0,7)+'•••'+ph.slice(-4);if(nm){var p=nm.split(' ');showNm=p[0]+(p[1]?' '+p[p.length-1][0]+'.':'');}}
+    res.cells=[{raw:id,val:id},{raw:r[1]||'',val:showNm},{raw:r[2]||'',val:showPh},{raw:r[3]||'',val:pl},{raw:r[4]||'',val:city},{raw:r[5]||'',val:idOut}];
+    res.ready=(res.status==='ok'||res.status==='fixed');
+    out.push(res);});
+  return out;}
+
+var ds='orders',raw=null,result=null,hdr=null;
+function load(csv,name){raw=parseCSV(csv);hdr=raw.shift().map(function(h){return h.trim().toLowerCase();});
+  if(hdr.indexOf('order_id')>-1)ds='orders';else if(hdr.indexOf('rider_id')>-1||hdr.indexOf('phone')>-1)ds='riders';else{$('dtbl').innerHTML='';$('sum').hidden=true;$('dl').hidden=true;$('dnote').textContent='Headers not recognised. Use order_id,city,created_at,delivered_at,amount or rider_id,name,phone,vehicle_plate,city,id_check.';raw=null;return;}
+  syncSeg();result=null;$('dnote').textContent=name||'';drawRaw();}
+function syncSeg(){[].forEach.call(document.querySelectorAll('#dsSeg button'),function(b){b.setAttribute('aria-pressed',b.dataset.d===ds);});$('maskWrap').style.display=ds==='riders'?'inline-flex':'none';}
+function drawRaw(){
+  var h=ds==='orders'?['order_id','city','created_at','delivered_at','amount']:['rider_id','name','phone','vehicle_plate','city','id_check'];
+  $('dtbl').innerHTML='<tr>'+h.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+raw.map(function(r){return '<tr>'+h.map(function(_,i){return '<td>'+esc(r[i]||'')+'</td>';}).join('')+'</tr>';}).join('');
+  $('sum').hidden=true;$('dl').hidden=true;}
+function run(){
+  if(!raw)return;
+  result=ds==='orders'?cleanOrders(raw):cleanRiders(raw,$('mask').checked);
+  var h=ds==='orders'?['order_id','city','created_at','delivered_at','amount']:['rider_id','name','phone','vehicle_plate','city','id_check'],cnt={ok:0,fixed:0,flagged:0,removed:0};
+  result.forEach(function(r){cnt[r.status]++;});
+  $('dtbl').innerHTML='<tr>'+h.map(function(x){return '<th>'+x+'</th>';}).join('')+'<th>Result</th><th>What happened</th></tr>'+
+    result.map(function(r){return '<tr'+(r.status==='removed'?' style="opacity:.6"':'')+'>'+r.cells.map(function(c,ci){var hide=ds==='riders'&&$('mask').checked&&(ci===1||ci===2);return '<td>'+(!hide&&c.raw!==c.val&&c.raw.trim()!==c.val?'<s>'+esc(c.raw||'blank')+'</s> → '+esc(c.val||'blank'):esc(c.val))+'</td>';}).join('')+'<td><span class="chip '+r.status+'">'+r.status+'</span></td><td style="white-space:normal;min-width:300px">'+esc(r.notes.join('; ')||'clean')+'</td></tr>';}).join('');
+  var kept=cnt.ok+cnt.fixed+cnt.flagged,extra;
+  if(ds==='orders'){var m=result.filter(function(r){return r.mins!==null;}).map(function(r){return r.mins;});extra=['Avg delivery time',m.length?(m.reduce(function(a,b){return a+b;},0)/m.length).toFixed(0)+' min':'—'];}
+  else extra=['Cleared to ride',result.filter(function(r){return r.ready;}).length];
+  $('sum').innerHTML=[['Rows in',raw.length],['Kept',kept],['Fixed',cnt.fixed],['Needs a person',cnt.flagged],['Removed',cnt.removed]].map(function(x){return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+  $('sum').hidden=false;$('dl').hidden=false;$('dnote').textContent=extra[0]+': '+extra[1]+'. Flagged rows are kept so a person can decide.';}
+function csvCell(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$('dl').onclick=function(){
+  if(!result)return;var h=ds==='orders'?['order_id','city','created_at','delivered_at','amount']:['rider_id','name','phone','vehicle_plate','city','id_check'];
+  var lines=[h.concat('review_note').join(',')];
+  result.forEach(function(r){if(r.status==='removed')return;lines.push(r.cells.map(function(c){return csvCell(c.val);}).concat(csvCell(r.status==='flagged'?r.notes.join('; '):'')).join(','));});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='cleaned_'+ds+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);};
+$('runBtn').onclick=run;$('mask').onchange=function(){if(result)run();};
+[].forEach.call(document.querySelectorAll('#dsSeg button'),function(b){b.onclick=function(){load(SAMPLE[b.dataset.d]);};});
+$('csvIn').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){load(String(rd.result),f.name);};rd.readAsText(f);};
+load(SAMPLE.orders);
+
+/* ---------- progress + courier ---------- */
+var prog=$('prog'),g=$('guide'),cards=[].slice.call(document.querySelectorAll('.card')),lastC=null,lastX=0;
+function pick(){var best=null,bd=1e9,mid=innerHeight/2;cards.forEach(function(c){
+  if(!c.classList.contains('in')||c.classList.contains('gone'))return;var r=c.getBoundingClientRect();
+  if(r.bottom<90||r.top>innerHeight-60)return;var d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=c;}});return best;}
+function place(){
+  var h=document.documentElement,max=h.scrollHeight-innerHeight;prog.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+  var c=pick();if(!c){g.style.opacity=0;return;}
+  var r=c.getBoundingClientRect(),gw=g.offsetWidth,gh=g.offsetHeight,mob=innerWidth<=720;
+  var x=mob?r.right-gw-10:r.left+18,y=r.top-gh+8,tall=y<56;if(tall){y=56;if(mob)x=-200;else if(r.left>=gw+8)x=r.left-gw-6;else if(innerWidth-r.right>=gw+8)x=r.right+6;else x=-200;}if(y>innerHeight-gh-10)y=innerHeight-gh-10;
+  if(c!==lastC){g.classList.toggle('left',x<lastX);g.classList.add('hop');setTimeout(function(){g.classList.remove('hop');},750);lastC=c;}
+  lastX=x;g.style.opacity=x<0?0:1;g.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';}
+if(reduce){g.style.display='none';}else{
+  var tk=false;function req(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;place();});}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setInterval(place,300);place();}
+
+/* ---------- hold or hover to keep reading ---------- */
+cards.forEach(function(c){
+  function freeze(){var st=c._st;if(st){clearTimeout(st.timer);}var t=c.querySelector('.timer');if(t)t.style.animationPlayState='paused';}
+  function thaw(){var st=c._st;if(st&&st.started&&!c.classList.contains('gone')&&!document.body.classList.contains('touring')){clearTimeout(st.timer);st.timer=setTimeout(function(){c.classList.add('gone');},4000);}var t=c.querySelector('.timer');if(t)t.style.animationPlayState='running';}
+  c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')freeze();});
+  c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')thaw();});
+  c.addEventListener('pointerdown',freeze);c.addEventListener('pointerup',thaw);c.addEventListener('pointercancel',thaw);
+});
+
+/* ---------- guided tour with voice ---------- */
+var STOPS=[
+ ['ch0',"Hi, I'm Najimdeen Yoonus. I run a cocoa and cashew buying unit in Nigeria, and I'm applying for the Expansion Associate role at Glovo. This short tour shows how I would open a new city, starting from one rider."],
+ ['ch1',"First, what I learned. Glovo reports about two thousand four hundred riders and over six thousand partner stores in Nigeria, with Lagos more than seventy percent of its footprint."],
+ ['ch2',"Day one is one rider and a few vendors. I verify every vendor and every rider, sign clear agreements, and walk the street myself."],
+ ['ch3',"By week two, the data has to be clean. I tag vendors in the right place, time how long food really takes, and catch duplicates early."],
+ ['ch4',"In month three it is about fairness. I plan rider shifts, size incentives in naira before I spend them, and keep a daily line open with riders and vendors."],
+ ['ch5',"By month twelve to eighteen, the city should run itself. A playbook, a trained local team, and a weekly dashboard on orders, delivery time, rider supply and cost per order."],
+ ['ch6',"Then the next city, one at a time, each at a hundred percent before the next. This chain is my own sketch, not a Glovo plan."],
+ ['ch7',"I have worked across Nigeria, and I managed traceability data for fourteen units in Uganda and the DRC from Nigeria."],
+ ['ch8',"Why me? I run a full buying unit, I co-led over two and a half thousand tonnes of cocoa and two thousand of cashew, and I go to the field myself. I would like the chance to show it."],
+ ['room',"And this is the work room. A weekly dashboard you can filter, a S Q L lab that explains every function, a value and R O I calculator, and a live presentation. Please try them."],
+ ['refs',"Every real fact in this page carries a small number that points to its source here. Anything I modelled myself is labelled as an assumption. Thank you for watching."]
+];
+var T={on:false,i:0,paused:false,timer:null,hold:null,heldPause:false,spoke:false};
+var bar=$('tbar');
+VOX.onstate=function(s){bar.classList.toggle('vox',s==='speaking');bar.classList.toggle('capsonly',s!=='speaking');
+  var n=$('tNote');if(n){n.textContent=s==='speaking'?'':(s==='muted'?'Voice is off. Captions only.':'No voice on this device or in this preview. Captions only. Open the page in your browser for audio.');}};
+function stopAll(){clearTimeout(T.timer);VOX.stop();}
+function go(i,noScroll){
+  if(i<0)i=0;
+  if(i>=STOPS.length){endTour(true);return;}
+  T.i=i;T.paused=false;$('tPause').textContent='⏸ Pause';stopAll();
+  var el=$(STOPS[i][0]);
+  if(!noScroll&&el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:(STOPS[i][0]==='room'||STOPS[i][0]==='refs')?'start':'center'});
+  $('tcap').textContent=STOPS[i][1];$('tStep').textContent=(i+1)+' of '+STOPS.length;
+  T.timer=setTimeout(function(){if(!T.on||T.paused)return;VOX.say(STOPS[i][1],function(){if(T.on&&!T.paused)T.timer=setTimeout(function(){go(i+1);},900);});},noScroll?50:1100);
+}
+function startTour(){T.on=true;T.paused=false;VOX.retry();document.body.classList.add('touring');bar.classList.add('capsonly');wake();go(0);}
+function endTour(done){T.on=false;stopAll();
+  if(done){$('tcap').textContent='That is the tour. Thank you for your time.';setTimeout(function(){document.body.classList.remove('touring');},2600);}
+  else document.body.classList.remove('touring');}
+function pauseTour(){if(!T.on||T.paused)return;T.paused=true;stopAll();$('tPause').textContent='▶ Resume';}
+function resumeTour(){if(!T.on||!T.paused)return;go(T.i,true);}
+$('tourBtn').onclick=startTour;
+var hb=$('tourHero');if(hb)hb.onclick=startTour;
+$('tPause').onclick=function(){T.paused?resumeTour():pauseTour();};
+$('tNext').onclick=function(){go(T.i+1);};$('tPrev').onclick=function(){go(T.i-1);};
+$('tStop').onclick=function(){endTour(false);};
+$('tMute').onclick=function(){VOX.muted=!VOX.muted;this.setAttribute('aria-pressed',VOX.muted);this.textContent=VOX.muted?'🔇 Voice off':'🔊 Voice on';if(T.on&&!T.paused)go(T.i,true);};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&T.on)endTour(false);});
+/* hold a card (press and keep down) to pause the tour while you read */
+document.addEventListener('pointerdown',function(e){
+  if(!T.on||T.paused||!e.target.closest||!e.target.closest('.card'))return;
+  clearTimeout(T.hold);T.hold=setTimeout(function(){if(T.on&&!T.paused){pauseTour();T.heldPause=true;}},350);});
+function rel(){clearTimeout(T.hold);if(T.heldPause){T.heldPause=false;resumeTour();}}
+document.addEventListener('pointerup',rel);document.addEventListener('pointercancel',rel);
+/* hide the tour bar when the mouse or finger is idle so the whole screen is visible */
+var idleT=null;
+function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){if(document.body.classList.contains('touring'))document.body.classList.add('idle');},3000);}
+['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,wake,{passive:true});});
+})();
+
+(function(){var D=window.DECK,l=document.getElementById('refList');if(!D||!l)return;D.REFS.forEach(function(r,i){var li=document.createElement('li');li.id='ref-'+(i+1);li.innerHTML=(r[1]?'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>':'<span>'+r[0]+'</span>');l.appendChild(li);});})();
+
+</script>
+</body></html>
