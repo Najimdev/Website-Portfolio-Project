@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Najimdeen Yoonus Portfolio</title><meta name="description" content="Najimdeen Yoonus: procurement unit head in Nigeria, applying for Expansion Associate at Glovo Nigeria. An interactive tour of how I would open a new city, with a sample KPI scorecard and SQL."><meta property="og:title" content="Najimdeen Yoonus | Expansion Associate portfolio"><meta property="og:type" content="website"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Najimdeen Yoonus Portfolio</title><meta name="description" content="Najimdeen Yoonus: procurement unit head in Nigeria, applying for Expansion Associate at Glovo Nigeria. An interactive tour of how I would open a new city, with a sample KPI scorecard and SQL."><meta property="og:title" content="Najimdeen Yoonus | Expansion Associate portfolio"><meta property="og:type" content="website"><meta property="og:url" content="https://najimdeen-yoonus.vercel.app/"><meta property="og:description" content="How I would open the next Nigerian city for Glovo: field-tested supplier work, clean data and a weekly dashboard."><meta property="og:image" content="https://najimdeen-yoonus.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://najimdeen-yoonus.vercel.app/og.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
 <style>
 /* Concept: a boardroom on top of a tower, a quiet city below. One scroll takes a city from rider 1 to a city that runs itself. */
@@ -65,6 +65,7 @@ ul.list b{flex:0 0 78px;font-size:12px;letter-spacing:.08em;text-transform:upper
 .badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   color:var(--accent-ink);border:1px dashed var(--accent-ink);border-radius:6px;padding:2px 8px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
+.start{display:flex;flex-direction:column;gap:8px;padding:12px 0 4px;border-top:1px solid var(--line)}.start .stats{gap:10px 20px}.start .stat b{font-size:1.45rem}.start .stat span{font-size:12.5px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px var(--body);
   text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
@@ -168,9 +169,10 @@ table.t td s{color:var(--ink2);opacity:.8}
 .cols3 .box p{font-size:14px;color:var(--ink2)}
 /* guide courier + progress */
 #prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:9;pointer-events:none}
-#guide{position:fixed;left:0;top:0;width:88px;height:60px;z-index:6;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .4s;will-change:transform}
+#guide{position:fixed;left:0;top:0;width:88px;height:60px;z-index:6;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.45,0,.25,1),opacity .4s;will-change:transform}
 #guide svg{width:100%;height:100%;overflow:visible;transition:transform .3s}
-#guide.hop svg{animation:hop .7s ease}
+#guide{--d:1}#guide.left{--d:-1}#guide .plane{display:none}#guide.hop .bike{display:none}#guide.hop .plane{display:block;animation:fly .9s ease-in-out}
+@keyframes fly{0%{translate:0 0;rotate:0deg;scale:.55;opacity:0}15%{scale:1;opacity:1}35%{translate:0 -46px;rotate:calc(var(--d)*-12deg)}65%{translate:0 -46px;rotate:calc(var(--d)*6deg)}90%{scale:1;opacity:1}100%{translate:0 0;rotate:0deg;scale:.55;opacity:0}}
 #guide.left svg{transform:scaleX(-1)}
 @keyframes hop{0%{translate:0 0}35%{translate:0 -30px}100%{translate:0 0}}
 #guide .spin{transform-box:fill-box;transform-origin:center}
@@ -314,7 +316,7 @@ body.touring.idle #tbar.capsonly #tctl{display:none}
 
 <div class="tag" aria-label="Najimdeen Yoonus">N. YOONUS</div>
 <div id="prog" aria-hidden="true"></div>
-<div id="guide" aria-hidden="true"><svg viewBox="0 0 96 64" xmlns="http://www.w3.org/2000/svg">
+<div id="guide" aria-hidden="true"><svg class="plane" viewBox="0 0 96 64" xmlns="http://www.w3.org/2000/svg"><path d="M2 28 H12 M0 36 H9" stroke="#10222B" stroke-width="2" stroke-linecap="round" opacity=".35"/><path d="M18 33 L10 12 H20 L34 27 Z" fill="#0B7A70" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/><path d="M16 34 Q16 25 28 25 H72 Q88 26 92 34 Q88 42 72 42 H28 Q16 42 16 34 Z" fill="#FF9F1C" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/><path d="M76 28 Q85 29 88 33 H76 Z" fill="#E8F1F5" stroke="#10222B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="32" r="2.5" fill="#E8F1F5"/><circle cx="59" cy="32" r="2.5" fill="#E8F1F5"/><circle cx="68" cy="32" r="2.5" fill="#E8F1F5"/><path d="M42 36 L58 36 L46 58 L36 58 Z" fill="#0B7A70" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/></svg><svg class="bike" viewBox="0 0 96 64" xmlns="http://www.w3.org/2000/svg">
   <rect x="2" y="14" width="27" height="25" rx="4" fill="#FF9F1C" stroke="#10222B" stroke-width="2"/><rect x="6" y="20" width="19" height="3" rx="1.5" fill="#10222B" opacity=".35"/>
   <path d="M20 46 Q16 30 30 29 H48 V46 Z" fill="#0B7A70" stroke="#10222B" stroke-width="2" stroke-linejoin="round"/>
   <rect x="22" y="44" width="52" height="6" rx="3" fill="#0B7A70" stroke="#10222B" stroke-width="2"/>
@@ -351,7 +353,12 @@ body.touring.idle #tbar.capsonly #tctl{display:none}
     <div class="eyebrow">Board meeting · Expansion Associate, Nigeria</div>
     <h1>Opening the next Nigerian city starts with one rider.</h1>
     <p class="lead">I am Najimdeen Yoonus. I run a cocoa and cashew buying unit in Nigeria and I am applying to Glovo. I read up on how Glovo grew in Nigeria, and this is how I would learn a new city, from rider 1 to a city that runs itself.</p>
-    <div class="btns"><a class="btn primary" href="#ch1">Start the tour</a><button class="btn" id="tourHero" type="button">▶ Play with voice</button><a class="btn" href="#ch8">Why me</a></div>
+    <div class="start"><div class="eyebrow">Start here</div><div class="stats">
+      <div class="stat"><b>2,500+ MT</b><span>cocoa buying co-led (2025)</span></div>
+      <div class="stat"><b>35,000+</b><span>farmers paid $200,000+ in digital premiums</span></div>
+      <div class="stat"><b>28 units</b><span>in 3 countries on a traceability system I led</span></div>
+    </div></div>
+    <div class="btns"><a class="btn primary" href="Najimdeen_Yoonus_CV_Glovo.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn" href="#ch1">Start the tour</a><button class="btn" id="tourHero" type="button">▶ Play with voice</button><a class="btn" href="#ch8">Why me</a></div>
   </div></div>
 </section>
 <section class="ch right" id="ch1" data-name="Lagos">
@@ -442,7 +449,7 @@ body.touring.idle #tbar.capsonly #tctl{display:none}
       <div class="stat"><b>+50%</b><span>volume in Ondo before season close</span></div>
     </div>
     <p>I run a full buying unit: arrivals, weight variance, funding, cycle time, and the relationships with buying agents and farmer groups. I go to the field myself, so every report I send is one I have checked.</p>
-    <p>I led the redesign and handover of a traceability system across 28 units in 3 countries, trained 100+ staff in 14 days, paid $200,000+ in premiums digitally to 35,000+ farmers, and cut manual reporting by over 70% with Excel, Power Query and VBA.</p>
+    <p>I led the redesign and handover of a traceability system across 28 units in 3 countries, paid $200,000+ in premiums digitally to 35,000+ farmers, and cut manual reporting by over 70% with Excel, Power Query and VBA. As a graduate trainee I trained 100+ staff across four locations in 14 days.</p>
     <p class="muted">I work with integrity, I share clear data, and I am not afraid of a new problem. I want the chance to show it.</p>
         <div class="links">
       <a href="#room">Work room: dashboard, SQL, ROI, presentation ↓</a>
@@ -458,7 +465,7 @@ body.touring.idle #tbar.capsonly #tctl{display:none}
 
 <section class="room" id="room" aria-label="Work room">
   <div class="card stay roomcard">
-    <div class="eyebrow">Work room · try everything</div>
+    <div class="eyebrow">Optional · work room, explore if you like</div>
     <h2>What I would use in week one, ready to click.</h2>
     <p class="lead">A dashboard, a SQL lab, a value calculator, a live presentation, a data clean-up tool and my playbook. All built from the job description.</p>
     <span class="badge">Sample data and my assumptions, not Glovo data. Real facts carry a number that points to the references at the bottom.</span>
@@ -662,7 +669,7 @@ var dots=[].slice.call(rail.children);
 function markDot(p){var n=Math.round(p);dots.forEach(function(d,i){if(i===n)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
 var hud=$('hud'),hr=$('hr'),hv=$('hv'),ht=$('ht'),hs=$('hs'),hc=$('hc'),hudCache='';
 function setHud(show,r,v,t,rs,cs){
-  hud.hidden=!show;var key=r+'|'+v+'|'+t+'|'+rs+'|'+cs;if(key===hudCache)return;hudCache=key;
+  show=show&&(r>0||t>0);hud.hidden=!show;hs.parentNode.hidden=rs<0;hc.parentNode.hidden=cs<0;var key=r+'|'+v+'|'+t+'|'+rs+'|'+cs;if(key===hudCache)return;hudCache=key;
   hr.textContent=String(r);hv.textContent=String(v);ht.textContent=String(t);hs.textContent=rs<0?'—':rs+'%';hc.textContent=cs<0?'—':cs+'%';
 }
 var centers=[];
@@ -1600,7 +1607,7 @@ function place(){
   var c=pick();if(!c){g.style.opacity=0;return;}
   var r=c.getBoundingClientRect(),gw=g.offsetWidth,gh=g.offsetHeight,mob=innerWidth<=720;
   var x=mob?r.right-gw-10:r.left+18,y=r.top-gh+8,tall=y<56;if(tall){y=56;if(mob)x=-200;else if(r.left>=gw+8)x=r.left-gw-6;else if(innerWidth-r.right>=gw+8)x=r.right+6;else x=-200;}if(y>innerHeight-gh-10)y=innerHeight-gh-10;
-  if(c!==lastC){g.classList.toggle('left',x<lastX);g.classList.add('hop');setTimeout(function(){g.classList.remove('hop');},750);lastC=c;}
+  if(c!==lastC){g.classList.toggle('left',x<lastX);g.classList.add('hop');setTimeout(function(){g.classList.remove('hop');},900);lastC=c;}
   lastX=x;g.style.opacity=x<0?0:1;g.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';}
 if(reduce){g.style.display='none';}else{
   var tk=false;function req(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;place();});}
